@@ -2,138 +2,205 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Freddy den Haan – IT-support in opleiding | Portfolio</title>
-<meta name="description" content="Portfolio van Freddy uit Venlo: van horeca en logistiek naar IT-support en netwerken. Projecten, ideeën en wat ik leer.">
+<title>Freddy den Haan, IT-support in opleiding</title>
+<meta name="description" content="Freddy den Haan uit Venlo: van horeca en logistiek naar IT-support. Projecten die ik zelf bouw en test, waaronder de gratis Clip-poster.">
+<meta property="og:title" content="Freddy den Haan, IT-support in opleiding">
+<meta property="og:description" content="Ik zoek een BBL-plek in IT-support in de regio Venlo. Bekijk wat ik heb gebouwd.">
+<meta property="og:image" content="assets/img/clip-poster.png">
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
 
-<nav>
+<nav class="top" aria-label="Hoofdmenu">
   <div class="wrap">
-    <a class="logo" href="#top">freddy<span>@</span>venlo</a>
+    <a class="name" href="./">Freddy den Haan</a>
     <ul>
-      <li><a href="#over">Over mij</a></li>
       <li><a href="#projecten">Projecten</a></li>
-            <li><a href="#vaardigheden">Vaardigheden</a></li>
+      <li><a href="clip-poster/">Clip-poster downloaden</a></li>
+      <li><a href="#route">Over mij</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
 
-<header class="hero" id="top">
+<header class="hero">
   <div class="wrap">
-    <div class="prompt">$ whoami</div>
-    <h1>Freddy den Haan.<br>Van horeca en logistiek naar IT&#8209;support.</h1>
-    <p class="lead">Ik los graag praktische problemen op voor mensen. Dat deed ik jaren achter de bar en in het magazijn, en nu doe ik het met techniek. Ik zoek een BBL-plek in IT-support in de regio Venlo.</p>
-    <div class="cta">
-      <a class="btn primary" href="#projecten">Bekijk mijn projecten</a>
-      <a class="btn ghost" href="#contact">Neem contact op</a>
+    <div>
+      <h1>Ik los het op. Nu met techniek.</h1>
+      <p class="lead">Tien jaar achter de bar, in winkels en in het magazijn. Nu bouw ik mijn eigen tools en zoek ik een BBL-plek in IT-support in de regio Venlo.</p>
+      <div class="actions">
+        <a class="btn solid big" href="#projecten">Bekijk wat ik heb opgelost</a>
+        <a class="btn big" href="#contact">Neem contact op</a>
+      </div>
     </div>
+    <article class="ticket" aria-label="Openstaande melding">
+      <header><span class="id">Melding van Freddy</span><span class="status open">Open</span></header>
+      <h3>Gezocht: BBL-werkplek IT-support</h3>
+      <dl>
+        <dt>Regio</dt><dd>Venlo en omgeving, ook net over de grens</dd>
+        <dt>Wat ik meeneem</dt><dd>Rustig blijven onder druk, klanten helpen die niet weten wat ze nodig hebben, en zelf dingen uitzoeken tot ze werken</dd>
+        <dt>Toegewezen aan</dt><dd>Nog niemand. Jouw bedrijf?</dd>
+      </dl>
+      <div class="foot"><a href="#contact">Reageer op deze melding</a></div>
+    </article>
   </div>
 </header>
 
-<main>
-<section id="over">
-  <div class="wrap about">
-    <div>
-      <h2><small>01 / over mij</small>Waarom IT</h2>
-      <p>Ik heb ruim tien jaar gewerkt in horeca, retail, productie en logistiek. In de horeca en winkels leerde ik onder druk rustig blijven, snel schakelen en klanten helpen die soms geen idee hebben wat ze precies nodig hebben. In de logistiek leerde ik werken met processen, planning en systemen. Precies die combinatie heb je nodig op een servicedesk.</p>
-      <p>Ik ben zelf aan de slag gegaan: ik bouw kleine tools, richt mijn eigen streaming-setup in en leer elke week bij met Git, webtechniek en AI-tools. Deze site laat zien waar ik mee bezig ben. Niet alles is af, maar het laat wel zien hoe ik werk: iets bedenken, uitzoeken hoe het moet en het gewoon bouwen.</p>
-    </div>
-    <dl class="facts">
-      <dt>Woonplaats</dt><dd>Venlo (grens met Duitsland)</dd>
-      <dt>Richting</dt><dd>IT-support, servicedesk, netwerken</dd>
-      <dt>Zoek</dt><dd>BBL-werkplek ICT-support</dd>
-      <dt>Achtergrond</dt><dd>Horeca, retail, productie, logistiek</dd>
-      <dt>Sterk in</dt><dd>Samenwerken, klantcontact, snel leren</dd>
-    </dl>
-  </div>
-</section>
-
+<main id="inhoud">
 <section id="projecten">
   <div class="wrap">
-    <h2><small>02 / projecten</small>Wat ik bouw</h2>
-    <div class="grid">
-      <article class="card">
-        <span class="status live">● live</span>
-        <h3>Vergeet Mij – privacytool</h3>
-        <p>Gratis webtool om te vinden wat er online over je bekend is, te checken of je in een datalek zit en met één klik een AVG-verzoek (inzage of verwijdering) op te stellen. Houdt ook bij wanneer een bedrijf uiterlijk moet antwoorden. Alles draait in de browser: er wordt niets opgeslagen op een server.</p>
-        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>AVG/privacy</span><span>GitHub Pages</span></div>
-        <div class="links"><a href="https://freed-cloud.github.io/privacytool/">Bekijk live →</a><a href="https://github.com/freed-cloud/privacytool" target="_blank" rel="noopener noreferrer">Code</a></div>
+    <h2>Opgeloste meldingen</h2>
+    <p class="intro">Op een servicedesk begint alles met een probleem van iemand. Zo werk ik ook: ik zie iets dat niet goed gaat, zoek uit hoe het beter kan, bouw het en test het. Dit zijn mijn projecten, beschreven zoals een melding.</p>
+    <div class="tickets">
+      <article class="ticket wide">
+        <header><span class="id">Stream-tools</span><span class="status done">Opgelost</span></header>
+        <h3>Clip-poster: clips automatisch op YouTube</h3>
+        <dl>
+          <dt>Probleem</dt><dd>Clips van onze stream posten kostte elke dag veel klikken en ging soms mis: verkeerd kanaal, dubbel gepost, verkeerde volgorde.</dd>
+          <dt>Oplossing</dt><dd>Een Windows-programma met een wachtrij die zelf de volgorde bepaalt en vier keer per dag automatisch op YouTube post, met controles en meldingen op de telefoon. Iedereen kan hem nu gratis downloaden.</dd>
+          <dt>Getest</dt><dd>Bij elke wijziging automatisch op een echte Windows-machine van GitHub, met dezelfde PowerShell als op mijn pc. Ook het venster wordt geopend en gecontroleerd.</dd>
+        </dl>
+        <p class="tech">PowerShell, YouTube Data API, OAuth met PKCE, Windows Taakplanner, ffmpeg, GitHub Actions</p>
+        <div class="foot"><a href="clip-poster/">Gratis downloaden</a><a href="https://github.com/freed-cloud/stream-tools" rel="noopener noreferrer">Code en tests op GitHub</a></div>
       </article>
 
-      <article class="card">
-        <span class="status live">● demo live</span>
-        <h3>Welkom Terug – persoonlijk menu zonder app</h3>
-        <p>Voor kleine horecazaken: een tablet bij de ingang herkent vaste gasten aan voornaam en pincode en zet hun vorige bestelling klaar. Met beheerscherm voor menu en bestellingen. Gebouwd met privacy en beveiliging voorop: gehashte pincodes (PBKDF2), lockout na foute pogingen, automatische bewaartermijn en inzage en verwijdering voor de gast. Idee uit mijn eigen tijd in de horeca.</p>
-        <div class="tags"><span>JavaScript</span><span>Web Crypto</span><span>AVG</span><span>Security</span></div>
-        <div class="links"><a href="https://freed-cloud.github.io/welkom-terug/" target="_blank" rel="noopener noreferrer">Bekijk demo →</a><a href="https://github.com/freed-cloud/welkom-terug" target="_blank" rel="noopener noreferrer">Code</a></div>
+      <article class="ticket">
+        <header><span class="id">Stream-tools</span><span class="status done">Opgelost</span></header>
+        <h3>Stream-check</h3>
+        <dl>
+          <dt>Probleem</dt><dd>Een Windows-update veranderde ongemerkt de headset. Onze stream had ruim 7 uur geen geluid.</dd>
+          <dt>Oplossing</dt><dd>Eén knop die vóór het live gaan Windows, het geluid, internet en OBS controleert.</dd>
+        </dl>
+        <p class="tech">PowerShell, OBS WebSocket, Windows-audio</p>
+        <div class="foot"><a href="https://github.com/freed-cloud/stream-tools/tree/main/StreamCheck" rel="noopener noreferrer">Code op GitHub</a></div>
       </article>
-      <article class="card">
-        <span class="status dev">● in ontwikkeling</span>
+
+      <article class="ticket">
+        <header><span class="id">Privacy</span><span class="status done">Live</span></header>
+        <h3>Vergeet Mij</h3>
+        <dl>
+          <dt>Probleem</dt><dd>Mensen weten niet wat er online over ze bekend is, en een AVG-verzoek opstellen is lastig.</dd>
+          <dt>Oplossing</dt><dd>Een gratis webtool: check of je in een datalek zit en stel met één klik een inzage- of verwijderverzoek op. Alles blijft in je browser.</dd>
+        </dl>
+        <p class="tech">HTML, CSS, JavaScript, AVG</p>
+        <div class="foot"><a href="https://freed-cloud.github.io/privacytool/">Probeer het</a><a href="https://github.com/freed-cloud/privacytool" rel="noopener noreferrer">Code</a></div>
+      </article>
+
+      <article class="ticket">
+        <header><span class="id">Horeca</span><span class="status done">Demo live</span></header>
+        <h3>Welkom Terug</h3>
+        <dl>
+          <dt>Probleem</dt><dd>Vaste gasten van kleine zaken moeten elke keer opnieuw bestellen, en apps installeren doen ze niet.</dd>
+          <dt>Oplossing</dt><dd>Een tablet bij de ingang herkent gasten aan voornaam en pincode en zet hun vorige bestelling klaar. Pincodes veilig gehasht, gegevens worden vanzelf verwijderd.</dd>
+        </dl>
+        <p class="tech">JavaScript, Web Crypto (PBKDF2), AVG</p>
+        <div class="foot"><a href="https://freed-cloud.github.io/welkom-terug/">Bekijk de demo</a><a href="https://github.com/freed-cloud/welkom-terug" rel="noopener noreferrer">Code</a></div>
+      </article>
+
+      <article class="ticket">
+        <header><span class="id">AI</span><span class="status busy">In behandeling</span></header>
         <h3>Factcheckbot</h3>
-        <p>Een Nederlandstalige WhatsApp-bot: je stuurt een bericht of bewering door en krijgt een korte factcheck terug. Bedoeld voor iedereen die twijfelt aan wat er in de familie-app rondgaat.</p>
-        <div class="tags"><span>WhatsApp API</span><span>AI</span><span>Claude Code</span></div>
-        <div class="links"><a href="https://github.com/freed-cloud/Factcheckbot" target="_blank" rel="noopener noreferrer">Plan en code</a></div>
-        
+        <dl>
+          <dt>Probleem</dt><dd>In familie-apps gaan berichten rond waarvan niemand weet of ze kloppen.</dd>
+          <dt>Oplossing</dt><dd>Een Nederlandstalige WhatsApp-bot: stuur een bericht door en krijg een korte factcheck terug.</dd>
+        </dl>
+        <p class="tech">WhatsApp API, AI, Claude Code</p>
+        <div class="foot"><a href="https://github.com/freed-cloud/Factcheckbot" rel="noopener noreferrer">Plan en code</a></div>
       </article>
 
-      <article class="card">
-        <span class="status live">● in gebruik</span>
+      <article class="ticket wide">
+        <header><span class="id">Hardware</span><span class="status done">In gebruik</span></header>
         <h3>Streaming-setup playingparentsnl</h3>
-        <p>Mijn eigen Twitch-setup, samen met mijn vriendin: PlayStation via een AVerMedia capture card in de pc, OBS met StreamElements-overlays en het combineren van gamegeluid, voicechat en onze stemmen. Veel troubleshooting met video, audio en drivers.</p>
-        <div class="tags"><span>Pc-hardware</span><span>Capture card</span><span>OBS</span><span>Audio-routing</span></div>
-        <div class="links"><a href="https://www.twitch.tv/playingparentsnl" target="_blank" rel="noopener noreferrer">Twitch →</a></div>
+        <dl>
+          <dt>Probleem</dt><dd>Samen met mijn vriendin streamen vanaf een PlayStation, met spelgeluid, voicechat en onze eigen stemmen goed gemixt.</dd>
+          <dt>Oplossing</dt><dd>PlayStation via een AVerMedia capture card in de pc, OBS met overlays, en het geluid per bron apart geregeld. Veel uitzoekwerk met drivers, video en audio.</dd>
+        </dl>
+        <p class="tech">Pc-hardware, capture card, OBS, audio-routing</p>
+        <div class="foot"><a href="https://www.twitch.tv/playingparentsnl" rel="noopener noreferrer">Bekijk op Twitch</a></div>
       </article>
     </div>
   </div>
 </section>
 
-
-
-<section id="vaardigheden">
+<section aria-labelledby="download-titel">
   <div class="wrap">
-    <h2><small>03 / vaardigheden</small>Wat ik kan en leer</h2>
-    <div class="skills">
-      <div><h3>Techniek</h3><ul><li>Git en GitHub</li><li>HTML, CSS, JavaScript (basis)</li><li>Pc-hardware en randapparatuur</li><li>OBS, video- en audio-instellingen</li><li>Webbeveiliging: CSP, XSS, hashing</li></ul></div>
-      <div><h3>AI-tools</h3><ul><li>Claude en Claude Code</li><li>AI inzetten voor bouwen en uitzoeken</li></ul></div>
-      <div><h3>Mensen</h3><ul><li>Klantgericht, ook onder druk</li><li>Samenwerken in teams</li><li>Uitleggen zonder vakjargon</li></ul></div>
-      <div><h3>Volgende stap</h3><ul><li>Netwerken</li><li>Servicedesk-werk via een BBL-opleiding</li></ul></div>
+    <div class="feature">
+      <div>
+        <h2 id="download-titel">De Clip-poster is gratis, voor iedereen</h2>
+        <p>Ik vond geen gratis programma dat clips automatisch en in een slimme volgorde op YouTube zet. Dus heb ik het zelf gebouwd. Nu kan elke streamer het gebruiken: download, stel je games in en klaar.</p>
+        <div class="actions">
+          <a class="btn solid" href="clip-poster/">Naar de download</a>
+          <a class="btn" href="clip-poster/handleiding.html">Handleiding</a>
+        </div>
+      </div>
+      <figure>
+        <img src="assets/img/clip-poster.png" width="1028" height="750" alt="Het venster van de Clip-poster: links de wachtrij met clips en gekleurde game-labels, rechts de titel, de tekst en de knop Post volgende clip." loading="lazy">
+      </figure>
     </div>
   </div>
 </section>
 
-<section id="pad">
+<section aria-labelledby="werkwijze-titel">
   <div class="wrap">
-    <h2><small>04 / pad</small>Mijn route</h2>
-    <ul class="timeline">
-      <li><div class="when">2015 – 2019</div><strong>Horeca</strong><p>Serveerder en barmedewerker in Venlo: gastvrijheid, snel schakelen, klanten helpen.</p></li>
-      <li><div class="when">2020 – 2022</div><strong>Retail</strong><p>Verkoopmedewerker bij Interlux en New Yorker.</p></li>
-      <li><div class="when">2022 – heden</div><strong>Logistiek</strong><p>Freelance bij F.B. Global: processen, voorraad en werken met systemen.</p></li>
-      <li><div class="when">2026</div><strong>Overstap naar IT</strong><p>Toegelaten tot AI Consulting bij Ironhack, carrièreplan bij Techgrounds, eigen projecten op GitHub, op zoek naar een BBL-plek in IT-support.</p></li>
-    </ul>
+    <h2 id="werkwijze-titel">Zo pak ik een probleem aan</h2>
+    <p class="intro">Hetzelfde stappenplan als op een servicedesk, of het nu om een headset of een programma gaat.</p>
+    <ol class="steps">
+      <li><strong>Luisteren</strong><p>Wat gaat er precies mis, en voor wie? Vaak is het echte probleem iets anders dan de eerste vraag.</p></li>
+      <li><strong>Uitzoeken</strong><p>Documentatie lezen, testen, vergelijken. AI gebruik ik als hulpmiddel, niet als antwoord.</p></li>
+      <li><strong>Oplossen</strong><p>Het kleinste dat werkt, en dan verbeteren. Veilig met wachtwoorden en gegevens.</p></li>
+      <li><strong>Controleren</strong><p>Testen op een echte Windows-pc en vastleggen wat ik heb gedaan, zodat een ander het ook snapt.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="route">
+  <div class="wrap two">
+    <div>
+      <h2>Mijn route</h2>
+      <ol class="route">
+        <li><span class="when">2015 tot 2019</span><strong>Horeca</strong><p>Serveerder en barmedewerker in Venlo. Gastvrijheid, snel schakelen, klanten helpen.</p></li>
+        <li><span class="when">2020 tot 2022</span><strong>Retail</strong><p>Verkoopmedewerker bij Interlux en New Yorker.</p></li>
+        <li><span class="when">2022 tot nu</span><strong>Logistiek</strong><p>Freelance bij F.B. Global: processen, voorraad en werken met systemen.</p></li>
+        <li class="now"><span class="when">2026</span><strong>Overstap naar IT</strong><p>Toegelaten tot AI Consulting bij Ironhack, eigen projecten op GitHub, op zoek naar een BBL-plek in IT-support.</p></li>
+      </ol>
+    </div>
+    <div>
+      <h2>Wat ik kan en leer</h2>
+      <ul class="plain">
+        <li>Windows, PowerShell en de Taakplanner</li>
+        <li>Pc-hardware, randapparatuur, audio en video</li>
+        <li>Git, GitHub en automatisch testen met GitHub Actions</li>
+        <li>HTML, CSS en JavaScript</li>
+        <li>Veilig werken: versleutelen, OAuth, AVG</li>
+        <li>Claude en Claude Code inzetten bij bouwen en uitzoeken</li>
+        <li>Uitleggen zonder vakjargon, ook als iemand gestrest is</li>
+        <li>Volgende stap: netwerken en servicedesk via een BBL-opleiding</li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <section id="contact">
-  <div class="wrap">
-    <div class="contact">
-      <h2>Zoek je een gemotiveerde BBL'er voor je servicedesk?</h2>
-      <p>Ik kom graag kennismaken. Stuur me een mail of een bericht via LinkedIn.</p>
-      <div class="cta center">
-        <a class="btn primary" href="mailto:freddy.fdh@gmail.com">Mail mij</a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/freddy-den-haan-127144166/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="btn ghost" href="https://github.com/freed-cloud" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
+  <div class="wrap contact">
+    <h2>Heb je een BBL-plek op je servicedesk?</h2>
+    <p class="intro">Ik kom graag kennismaken. Is jullie bedrijf nog geen erkend leerbedrijf? Ik heb een contact bij een school die daar bij helpt.</p>
+    <div class="actions">
+      <a class="btn solid big" href="mailto:freddy.fdh@gmail.com">Mail Freddy</a>
+      <a class="btn big" href="https://www.linkedin.com/in/freddy-den-haan-127144166/" rel="noopener noreferrer">LinkedIn</a>
+      <a class="btn big" href="https://github.com/freed-cloud" rel="noopener noreferrer">GitHub</a>
     </div>
   </div>
 </section>
 </main>
 
-<footer>Gebouwd door Freddy den Haan met HTML en CSS · gehost op GitHub Pages</footer>
+<footer>
+  <div class="wrap"><span>Freddy den Haan, Venlo</span><span>Zelf gebouwd met HTML en CSS, zonder cookies of trackers</span></div>
+</footer>
 </body>
 </html>

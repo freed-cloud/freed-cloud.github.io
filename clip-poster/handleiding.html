@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handleiding Clip-poster: YouTube koppelen</title>
+<meta name="description" content="Stap voor stap de Clip-poster koppelen aan je YouTube-kanaal met een eigen gratis Google-project.">
+<link rel="stylesheet" href="../style.css">
+<script src="../app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+
+<nav class="top" aria-label="Hoofdmenu">
+  <div class="wrap">
+    <a class="name" href="../">Freddy den Haan</a>
+    <ul>
+      <li><a href="./">Clip-poster</a></li>
+      <li><a href="handleiding.html" aria-current="page">Handleiding</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="../#projecten">Mijn projecten</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="wrap">
+    <h1>YouTube koppelen</h1>
+    <p class="lead">Je maakt één keer een eigen, gratis Google-project. Daarmee mag de Clip-poster video's op jouw kanaal zetten. Reken op ongeveer 15 minuten.</p>
+  </div>
+</header>
+
+<main id="inhoud">
+  <div class="wrap prose">
+    <p>Waarom een eigen project? Zo gaat de toegang tot je kanaal rechtstreeks van Google naar jouw pc. Niemand anders, ook ik niet, kan erbij.</p>
+
+    <ol class="howto">
+      <li>
+        <h3>Maak een Google Cloud-project</h3>
+        <ul>
+          <li>Ga naar <a href="https://console.cloud.google.com/" rel="noopener noreferrer">console.cloud.google.com</a> en log in met het Google-account van je YouTube-kanaal.</li>
+          <li>Klik bovenaan op de projectkeuze en dan op <em>Nieuw project</em>. Noem het bijvoorbeeld <code>Clip-poster</code>. Een betaalaccount is niet nodig.</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Zet de YouTube Data API aan</h3>
+        <ul>
+          <li>Zoek bovenaan naar <code>YouTube Data API v3</code>, open hem en klik op <em>Inschakelen</em>.</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Stel het toestemmingsscherm in</h3>
+        <ul>
+          <li>Zoek naar <em>Google Auth Platform</em> en klik op <em>Aan de slag</em>.</li>
+          <li>Vul een app-naam in (bijvoorbeeld <code>Clip-poster</code>) en je eigen e-mailadres.</li>
+          <li>Kies bij doelgroep <em>Extern</em>.</li>
+          <li>Ga daarna naar <em>Doelgroep</em> en klik op <em>App publiceren</em>. Blijft de app op "testen" staan, dan moet je na 7 dagen opnieuw inloggen.</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Maak de sleutel voor de Clip-poster</h3>
+        <ul>
+          <li>Ga naar <em>Clients</em> en klik op <em>Client maken</em>.</li>
+          <li>Kies bij type <em>Desktop-app</em> en klik op <em>Maken</em>.</li>
+          <li>Klik op <em>JSON downloaden</em>. Dit is het bestand <code>client_secret.json</code>. Deel het met niemand.</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Koppel in de Clip-poster</h3>
+        <ul>
+          <li>Klik onderaan op <em>YouTube koppelen</em>, kies <em>Nee</em> (je hebt het bestand al) en kies je <code>client_secret.json</code>.</li>
+          <li>Je browser opent. Kies het account en het kanaal waar je clips op moeten.</li>
+          <li>Google meldt dat de app niet is geverifieerd. Dat klopt: het is je eigen app. Klik op <em>Geavanceerd</em> en dan op <em>Ga naar Clip-poster</em>.</li>
+          <li>Laat beide vinkjes aan (video's uploaden en je eigen cijfers bekijken) en klik op <em>Doorgaan</em>.</li>
+        </ul>
+        <p>Klaar. Bij de eerste upload onthoudt de Clip-poster je kanaal. Gaat een upload later per ongeluk naar een ander kanaal, dan stopt hij.</p>
+      </li>
+    </ol>
+
+    <h2 id="audit">Video's op openbaar: de YouTube-audit</h2>
+    <p>YouTube zet video's die via een nieuw, nog niet gecontroleerd Google-project worden geüpload op privé. Dat geldt voor elk programma dat de YouTube API gebruikt, niet alleen voor de Clip-poster. De Clip-poster ziet dat en zet het automatisch posten op pauze, zodat er geen rij privévideo's ontstaat.</p>
+    <p>Om dit op te heffen vraag je bij YouTube een gratis controle van je project aan:</p>
+    <ul class="plain">
+      <li>Vul het <a href="https://support.google.com/youtube/contact/yt_api_form" rel="noopener noreferrer">YouTube API Services Audit and Quota Extension Form</a> in.</li>
+      <li>Je hebt het projectnummer nodig. Dat staat op het dashboard van je project in Google Cloud.</li>
+      <li>Leg uit dat het om een eigen programma gaat dat alleen naar je eigen kanaal uploadt. Als privacybeleid kun je naar <a href="privacy.html">deze pagina</a> verwijzen.</li>
+    </ul>
+    <div class="note"><strong>Let op:</strong> een video die YouTube om deze reden op privé heeft vergrendeld, kun je niet zelf openbaar maken. Na de audit upload je hem opnieuw. Wacht met automatisch posten tot je project is goedgekeurd, of laat de Clip-poster tot die tijd uploaden als <em>privé</em> om te testen.</div>
+
+    <h2>Clips klaarzetten</h2>
+    <p>Zet per clip een video en een tekstbestand met precies dezelfde naam in de map <em>Vandaag posten</em> (knop <em>Clipsmap</em> opent hem):</p>
+<pre>3 - Clutch in de laatste ronde.mp4
+3 - Clutch in de laatste ronde.txt</pre>
+    <p>In het tekstbestand staat de tekst met hashtags. De eerste regel wordt de titel als je geen titel opgeeft. Wil je zelf de titel kiezen, gebruik dan dit formaat:</p>
+<pre>YOUTUBE-TITEL:
+Clutch in de laatste ronde | Valorant
+
+TEKST:
+Eén tegen drie en toch gewonnen! #valorant #clutch</pre>
+    <p>De game wordt herkend aan de hashtags die je bij <em>Instellingen</em> hebt opgegeven, bijvoorbeeld <code>Valorant: valorant</code>.</p>
+
+    <h2>Hulp nodig?</h2>
+    <p>Kijk in het <em>Logboek</em> (knop onderaan) wat er gebeurde, of stel je vraag op <a href="https://github.com/freed-cloud/stream-tools/issues" rel="noopener noreferrer">GitHub</a>.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap"><span>Clip-poster door <a href="../">Freddy den Haan</a>, Venlo</span><span><a href="privacy.html">Privacybeleid</a></span></div>
+</footer>
+</body>
+</html>

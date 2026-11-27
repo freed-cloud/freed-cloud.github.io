@@ -2,43 +2,112 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Clip-poster – Freddy den Haan</title>
-<meta name="description" content="Clip-poster: een klein Windows-programma om eigen gameclips naar YouTube te uploaden.">
+<title>Clip-poster: gratis je game-clips automatisch op YouTube</title>
+<meta name="description" content="Gratis Windows-programma dat je game-clips in een slimme volgorde automatisch op YouTube Shorts zet en TikTok klaarzet. Open source, door Freddy den Haan.">
+<meta property="og:title" content="Clip-poster: gratis je game-clips automatisch op YouTube">
+<meta property="og:image" content="../assets/img/clip-poster.png">
+<link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
+<script src="../app.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
 
-<nav>
+<nav class="top" aria-label="Hoofdmenu">
   <div class="wrap">
-    <a class="logo" href="../">freddy<span>@</span>venlo</a>
+    <a class="name" href="../">Freddy den Haan</a>
     <ul>
-      <li><a href="./">Clip-poster</a></li>
+      <li><a href="./" aria-current="page">Clip-poster</a></li>
+      <li><a href="handleiding.html">Handleiding</a></li>
       <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="../#projecten">Mijn projecten</a></li>
     </ul>
   </div>
 </nav>
 
-<main>
-<section>
+<header class="page-hero">
   <div class="wrap">
-    <h2><small>project</small>Clip-poster</h2>
-    <p>Clip-poster is een klein Windows-programma dat ik voor mijn eigen Twitch-kanaal playingparentsnl heb gebouwd. Het uploadt korte gameclips van mijn eigen computer naar mijn eigen YouTube-kanaal, met een titel en beschrijving.</p>
-    <p>Het programma draait alleen op mijn eigen pc. Het is niet bedoeld voor andere gebruikers en er is geen account of abonnement voor nodig.</p>
-    <h3>Wat het doet</h3>
-    <ul>
-      <li>Toont mijn clips per game.</li>
-      <li>Uploadt een gekozen clip naar YouTube via de officiële YouTube Data API.</li>
-      <li>Verplaatst een geposte clip naar een map "Gepost" op mijn eigen pc.</li>
+    <h1>Clip-poster</h1>
+    <p class="lead">Zet je game-clips automatisch op YouTube Shorts, in een slimme volgorde. TikTok zet hij voor je klaar. Gratis, voor Windows.</p>
+    <div class="actions">
+      <a class="btn solid big" href="https://github.com/freed-cloud/stream-tools/releases/latest/download/Clip-poster.zip">Download Clip-poster (zip)</a>
+      <a class="btn big" href="handleiding.html">Lees de handleiding</a>
+    </div>
+    <ul class="meta" aria-label="Kenmerken">
+      <li>Versie 5</li>
+      <li>Windows 10 en 11</li>
+      <li>Niets te installeren</li>
+      <li>Open source (MIT)</li>
     </ul>
-    <p>Lees ook het <a href="privacy.html">privacybeleid</a>.</p>
-    <p>Contact: <a href="mailto:freddy.fdh@gmail.com">freddy.fdh@gmail.com</a></p>
   </div>
-</section>
+</header>
+
+<main id="inhoud">
+  <div class="wrap">
+    <figure class="shot">
+      <img src="../assets/img/clip-poster.png" width="1028" height="750" alt="Het venster van de Clip-poster. Links de wachtrij: genummerde clips met een gekleurd label per game en per clip of hij al op YouTube en TikTok staat. Rechts de titel, de tekst met hashtags, de knop Post volgende clip en de knop voor automatisch posten.">
+      <figcaption>De wachtrij van ons eigen kanaal playingparentsnl: GTA 6 en Arma Reforger om en om, af en toe Fall Guys ertussen.</figcaption>
+    </figure>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>Wat hij voor je doet</h2>
+      <ul class="facts">
+        <li><strong>Een wachtrij die zichzelf regelt</strong>Hij zoekt zelf je clips op en post ze per game van oud naar nieuw, en je games om en om.</li>
+        <li><strong>Automatisch posten</strong>Kies je tijden, bijvoorbeeld vier keer per dag. Ook als het venster dicht is.</li>
+        <li><strong>Herkent je games</strong>Aan de hashtags in je tekst. Je stelt zelf in welke games en hashtags.</li>
+        <li><strong>Nooit dubbel of verkeerd</strong>Gaat een upload naar een ander kanaal, of is een clip al gepost? Dan stopt hij en meldt het.</li>
+        <li><strong>TikTok in een paar klikken</strong>Tekst op je klembord, video geselecteerd, uploadpagina open, en een voorstel voor de inplantijd.</li>
+        <li><strong>Meldingen op je telefoon</strong>Met de gratis app ntfy: bij elke post, bij een fout en als de wachtrij leeg raakt.</li>
+        <li><strong>Muziek eronder</strong>Clip met slecht geluid? Hij zet er muziek onder met ffmpeg, zonder kwaliteitsverlies van het beeld.</li>
+        <li><strong>Cijfers</strong>Zie welke game en welk tijdstip de meeste weergaven halen.</li>
+        <li><strong>Jouw gegevens blijven bij jou</strong>Je YouTube-sleutel staat versleuteld op je eigen pc. Er gaat niets naar mij.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two">
+      <div>
+        <h2>Zo begin je</h2>
+        <ol class="howto">
+          <li><h3>Download en pak uit</h3><p>Klik met rechts op de zip, kies Eigenschappen en vink <em>Blokkering opheffen</em> aan. Pak hem daarna uit, bijvoorbeeld naar Documenten.</p></li>
+          <li><h3>Start de Clip-poster</h3><p>Dubbelklik op <code>Start Clip-poster.bat</code>. Het instelscherm opent vanzelf: vul je kanaal, je games met hashtags en je posttijden in.</p></li>
+          <li><h3>Zet je clips klaar</h3><p>Per clip een video en een tekstbestand met dezelfde naam in de map <em>Vandaag posten</em>:</p><pre>12 - Mijn beste moment.mp4
+12 - Mijn beste moment.txt</pre></li>
+          <li><h3>Koppel YouTube</h3><p>Eenmalig, ongeveer 15 minuten. De <a href="handleiding.html">handleiding</a> neemt je stap voor stap mee.</p></li>
+        </ol>
+      </div>
+      <figure class="shot">
+        <img src="../assets/img/instellingen.png" width="660" height="701" alt="Het instelscherm van de Clip-poster met velden voor kanaalnaam, de regel onder elke beschrijving, de map met clips, de games met hashtags, de om-en-om-volgorde en de posttijden." loading="lazy">
+        <figcaption>Het instelscherm opent bij de eerste start vanzelf.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Eerlijk vooraf</h2>
+      <ul class="plain">
+        <li><strong>YouTube controleert eerst.</strong> Video's die via een nieuw Google-project worden geüpload, zet YouTube op privé tot dat project een gratis controle (audit) heeft gehad. In de <a href="handleiding.html#audit">handleiding</a> staat hoe je die aanvraagt.</li>
+        <li><strong>TikTok en Instagram</strong> laten geen automatisch posten toe voor dit soort programma's. Voor TikTok zet de Clip-poster alles klaar; Instagram doe je beter zelf, want Instagram blokkeert accounts die met hulpprogramma's posten.</li>
+        <li><strong>Je pc moet aan staan</strong> op de posttijden. De Clip-poster is een programma op je eigen pc, geen online dienst.</li>
+        <li><strong>Windows zegt misschien dat het programma onbekend is.</strong> Dat komt doordat het niet door een groot bedrijf is ondertekend. De code is openbaar: je kunt zelf nakijken wat hij doet.</li>
+      </ul>
+      <div class="actions">
+        <a class="btn solid" href="https://github.com/freed-cloud/stream-tools/releases/latest/download/Clip-poster.zip">Download Clip-poster (zip)</a>
+        <a class="btn" href="https://github.com/freed-cloud/stream-tools" rel="noopener noreferrer">Bekijk de code en tests</a>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer>Gebouwd door Freddy den Haan · gehost op GitHub Pages</footer>
+<footer>
+  <div class="wrap"><span>Clip-poster door <a href="../">Freddy den Haan</a>, Venlo</span><span><a href="privacy.html">Privacybeleid</a></span></div>
+</footer>
 </body>
 </html>

@@ -1,0 +1,43 @@
+name: Naar freddydenhaan.com (TransIP)
+
+# Bij elke wijziging wordt de site via SFTP naar de webhosting van freddydenhaan.com gezet.
+# Het SFTP-wachtwoord staat als geheim "SFTP_WACHTWOORD" in de repository-instellingen (nooit in de code).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-transip
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Controle - geen privébestanden
+        run: |
+          if git ls-files | grep -Ei '(\.env|secret|token|\.key)$'; then echo "Privébestand gevonden, niet uploaden."; exit 1; fi
+      - name: lftp installeren
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Uploaden naar /www
+        env:
+          LFTP_PASSWORD: ${{ secrets.SFTP_WACHTWOORD }}
+        run: |
+          if [ -z "$LFTP_PASSWORD" ]; then echo "Het geheim SFTP_WACHTWOORD ontbreekt in de repository-instellingen."; exit 1; fi
+          mkdir -p ~/.ssh && ssh-keyscan -H fredeh.ssh.transip.me >> ~/.ssh/known_hosts 2>/dev/null
+          lftp -c "set sftp:connect-program 'ssh -a -x -o StrictHostKeyChecking=yes'; set net:max-retries 2; set net:timeout 30; \
+            open --env-password -u freddydenhaancom sftp://fredeh.ssh.transip.me; \
+            mirror --reverse --delete --verbose --exclude-glob .git* --exclude .github/ --exclude README.md ./ /www"
+      - name: Controleren of de site werkt
+        run: |
+          sleep 5
+          for u in https://freddydenhaan.com/ https://freddydenhaan.com/clip-poster/ https://freddydenhaan.com/assets/img/clip-poster.png; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$u"); echo "$code  $u"
+            [ "$code" = "200" ] || exit 1
+          done

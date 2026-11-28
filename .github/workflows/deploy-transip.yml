@@ -33,7 +33,7 @@ jobs:
           mkdir -p ~/.ssh && ssh-keyscan -H fredeh.ssh.transip.me >> ~/.ssh/known_hosts 2>/dev/null
           lftp -c "set sftp:connect-program 'ssh -a -x -o StrictHostKeyChecking=yes'; set net:max-retries 2; set net:timeout 30; \
             open --env-password -u freddydenhaancom sftp://fredeh.ssh.transip.me; \
-            mirror --reverse --delete --verbose --exclude-glob .git* --exclude .github/ --exclude README.md ./ /www"
+            pwd; cls -l; cls -l www/ ; mirror --reverse --delete --verbose --exclude-glob .git* --exclude .github/ --exclude README.md ./ www"
       - name: Controleren of de site werkt
         run: |
           sleep 5

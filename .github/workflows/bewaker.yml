@@ -1,0 +1,62 @@
+name: Bewaker freddydenhaan.com
+
+# Controleert dag en nacht (elke 15 minuten) of freddydenhaan.com veilig en onveranderd is.
+# Bij een probleem komt er een issue op GitHub (daarvan krijgt Freddy een mail).
+# Is alles weer goed, dan wordt het issue vanzelf gesloten.
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Naar freddydenhaan.com (TransIP)']
+    types: [completed]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: bewaker
+  cancel-in-progress: true
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+      - name: lftp installeren (voor de bestandslijst van de server)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+      - name: Controle
+        id: controle
+        continue-on-error: true
+        env:
+          LFTP_PASSWORD: ${{ secrets.SFTP_WACHTWOORD }}
+        run: bash bewaker/controle.sh
+      - name: Rapport
+        if: always()
+        run: cat rapport.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Melden of afsluiten
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UITKOMST: ${{ steps.controle.outcome }}
+        run: |
+          titel='Bewaker: probleem met freddydenhaan.com'
+          gh label create bewaker --color B60205 --description 'Gemeld door de bewaker' 2>/dev/null || true
+          nr=$(gh issue list --label bewaker --state open --json number --jq '.[0].number')
+          if [ "$UITKOMST" = "success" ]; then
+            if [ -n "$nr" ]; then gh issue close "$nr" --comment "Opgelost: bij de controle van $(TZ=Europe/Amsterdam date '+%d-%m-%Y %H:%M') was alles weer in orde."; fi
+            exit 0
+          fi
+          { echo "De bewaker vond een probleem op https://freddydenhaan.com."; echo; grep -E 'PROBLEEM|Samenvatting' rapport.md; echo; echo "Volledig rapport: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > melding.md
+          if [ -z "$nr" ]; then gh issue create --title "$titel" --label bewaker --body-file melding.md
+          else
+            # Niet elke 15 minuten mailen: alleen een nieuwe reactie als het probleem anders is dan de vorige keer.
+            vorige=$(gh issue view "$nr" --json comments,body --jq '(.comments[-1].body // .body)' | grep PROBLEEM | sort)
+            nu=$(grep PROBLEEM melding.md | sort)
+            [ "$vorige" = "$nu" ] || gh issue comment "$nr" --body-file melding.md
+          fi
+          exit 1

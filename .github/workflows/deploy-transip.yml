@@ -33,11 +33,15 @@ jobs:
           mkdir -p ~/.ssh && ssh-keyscan -H fredeh.ssh.transip.me >> ~/.ssh/known_hosts 2>/dev/null
           lftp -c "set sftp:connect-program 'ssh -a -x -o StrictHostKeyChecking=yes'; set net:max-retries 2; set net:timeout 30; \
             open --env-password -u freddydenhaancom sftp://fredeh.ssh.transip.me; \
-            pwd; cls -l; cls -l www/ ; mirror --reverse --delete --verbose --exclude-glob .git* --exclude .github/ --exclude README.md ./ www"
+            rm -r -f www/.git www/.github; rm -f www/README.md www/.gitignore; \
+            mirror --reverse --delete --verbose -x '^\.git/' -x '^\.github/' -x '^\.gitignore$' -x '^README\.md$' ./ www"
       - name: Controleren of de site werkt
         run: |
           sleep 5
-          for u in https://freddydenhaan.com/ https://freddydenhaan.com/clip-poster/ https://freddydenhaan.com/assets/img/clip-poster.png; do
+          for u in https://freddydenhaan.com/ https://freddydenhaan.com/clip-poster/ https://freddydenhaan.com/clip-poster/handleiding.html https://freddydenhaan.com/assets/img/clip-poster.png; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "$u"); echo "$code  $u"
             [ "$code" = "200" ] || exit 1
           done
+          # De versiegeschiedenis mag niet op de site staan.
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://freddydenhaan.com/.git/HEAD); echo "$code  /.git/HEAD (moet 404 of 403 zijn)"
+          [ "$code" != "200" ] || exit 1

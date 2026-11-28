@@ -13,6 +13,7 @@ fout()  { echo "- **PROBLEEM:** $1" >> "$RAPPORT"; echo "FOUT  $1"; fouten=$((fo
 let_op(){ echo "- Let op: $1" >> "$RAPPORT"; echo "LET OP $1"; waarschuwingen=$((waarschuwingen+1)); }
 code()  { curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$1"; }
 
+[ "${PROEF_ALARM:-}" = "true" ] && { echo "## Proef" >> "$RAPPORT"; fout "PROEF: dit is een testmelding van de bewaker (er is niets aan de hand)"; }
 echo "## Bereikbaarheid" >> "$RAPPORT"
 for p in / /clip-poster/ /clip-poster/handleiding.html /clip-poster/privacy.html /style.css /app.js /assets/img/clip-poster.png; do
   c=$(code "$SITE$p")

@@ -3,8 +3,9 @@
 // Opnieuw bouwen: zie bron/LEESMIJ.md
 //
 // Wat er gebeurt:
-// - Een laptop in de kleuren van de site, met op het scherm Kliplab (de Stream-check staat open).
-// - De vinkjes gaan vanzelf aan, en sneller als je scrolt. Daarna wordt de ring groen: opgelost.
+// - Een laptop in de kleuren van de site, met op het scherm Kliplab, zoals de echte app.
+// - De stappen van de laatste stream komen een voor een binnen, sneller als je scrolt.
+//   Daarna staat er: "Alles is bij. Kliplab wacht op je volgende stream."
 // - De laptop draait mee als je scrolt, zweeft licht en volgt de muis op een computer.
 // - Op telefoons: minder rondingen en 30 beelden per seconde, om de batterij te sparen.
 // - Buiten beeld of in een ander tabblad staat alles stil.
@@ -18,23 +19,22 @@ import {
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const INK = '#151A33';
 const VIOLET = '#5B3BE0';
-const GREEN = '#17724D';
-const GREEN_SOFT = '#DDF3E8';
-const AMBER = '#8F5200';
-const AMBER_SOFT = '#FCEBD2';
-const HEAD = '"Bricolage", system-ui, sans-serif';
-const BODY = '"Atkinson", system-ui, sans-serif';
+// Kliplab gebruikt het lettertype van Windows (Segoe UI); op andere apparaten het systeemlettertype
+const UI = '"Segoe UI", system-ui, -apple-system, Roboto, sans-serif';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
 const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const easeOutBack = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
 
-// ---------- Het scherm: Kliplab met de Stream-check open, getekend op een canvas ----------
-const CHECKS = ['Windows', 'Geluid en headset', 'Internet', 'OBS'];
-const MENU = ['Clip-hulp', 'Momenten zoeken', 'Clip-poster', 'Stream-check'];
+// ---------- Het scherm: Kliplab (het Overzicht), getekend op een canvas ----------
+// Kleuren en teksten uit Kliplab zelf (screenshot van 1 december 2026)
+const K = {
+  titel: '#1D1E22', zijbalk: '#0F1115', hoofd: '#0B0C0F', kaart: '#15171C', knop: '#1A1D23',
+  rand: '#333944', lime: '#C8F560', wit: '#F2F4F7', grijs: '#A9B1BE',
+};
+const STAPPEN = ['Opgenomen in OBS', 'Geluid en beeld gelezen', 'AI heeft momenten gekozen', 'Geknipt (10 clips in AI-clips)'];
 
 function roundRect(g, x, y, w, h, r) {
   g.beginPath();
@@ -55,107 +55,137 @@ function makeScreen(maxAnisotropy) {
   texture.colorSpace = SRGBColorSpace;
   texture.anisotropy = Math.min(8, maxAnisotropy);
 
-  function pill(center, cy, text, fg, bg, alpha) {
-    g.font = `700 27px ${BODY}`;
-    const tw = g.measureText(text).width;
-    const w = tw + 66, h = 50, x = center - w / 2;
-    g.globalAlpha = alpha;
-    g.fillStyle = bg; roundRect(g, x, cy - h / 2, w, h, h / 2); g.fill();
-    g.fillStyle = fg;
-    g.beginPath(); g.arc(x + 27, cy, 7, 0, Math.PI * 2); g.fill();
-    g.textAlign = 'left'; g.textBaseline = 'middle';
-    g.fillText(text, x + 44, cy + 1);
-    g.globalAlpha = 1;
+  // Maten komen uit een screenshot van Kliplab (venster van 1225 pixels breed),
+  // omgerekend naar dit scherm. Tekst iets groter, zodat hij op de laptop leesbaarder is.
+  const S = W / 1225;
+  const X = (x) => (x - 22) * S;
+  const Y = (y) => (y - 14) * S;
+  const F = (px) => Math.round(px * S * 1.12);
+
+  function vlak(x1, y1, x2, y2, r, kleur, rand) {
+    roundRect(g, X(x1), Y(y1), (x2 - x1) * S, (y2 - y1) * S, r * S);
+    g.fillStyle = kleur; g.fill();
+    if (rand) { g.strokeStyle = rand; g.lineWidth = 1.2; g.stroke(); }
+  }
+  // tot: tot waar de tekst mag lopen (in screenshot-pixels); anders wordt hij iets smaller gezet
+  function tekst(t, x, y, px, kleur, gewicht = 400, uitlijning = 'left', basis = 'middle', tot = 0) {
+    g.font = `${gewicht} ${F(px)}px ${UI}`;
+    g.fillStyle = kleur; g.textAlign = uitlijning; g.textBaseline = basis;
+    if (tot) g.fillText(t, X(x), Y(y), (tot - x) * S);
+    else g.fillText(t, uitlijning === 'center' ? x : X(x), Y(y));
+  }
+  function knop(x1, x2, y1, y2, t, gevuld) {
+    vlak(x1, y1, x2, y2, 3, gevuld ? K.lime : K.knop, gevuld ? null : K.rand);
+    g.font = `${gevuld ? 600 : 400} ${F(13)}px ${UI}`;
+    g.fillStyle = gevuld ? K.zijbalk : K.wit; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(t, (X(x1) + X(x2)) / 2, Y((y1 + y2) / 2) + 1, (x2 - x1 - 10) * S);
+  }
+  function vinkje(x, y, schaal, kleur) {
+    g.save(); g.translate(X(x), Y(y)); g.scale(schaal, schaal);
+    g.strokeStyle = kleur; g.lineWidth = 2; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(-4.5, 0.5); g.lineTo(-1.5, 4); g.lineTo(5, -5); g.stroke();
+    g.restore();
+  }
+  function logo(x, y, maat) {
+    const zx = X(x), zy = Y(y), m = maat * S;
+    roundRect(g, zx, zy, m, m, m * 0.24); g.fillStyle = K.lime; g.fill();
+    g.fillStyle = '#05060A';
+    g.beginPath();
+    g.moveTo(zx + m * 0.27, zy + m * 0.22); g.lineTo(zx + m * 0.27, zy + m * 0.80); g.lineTo(zx + m * 0.72, zy + m * 0.51);
+    g.closePath(); g.fill();
+    const sx = zx + m * 0.78, sy = zy + m * 0.22, r = m * 0.11; // klein sterretje
+    g.beginPath();
+    g.moveTo(sx, sy - r); g.quadraticCurveTo(sx, sy, sx + r, sy); g.quadraticCurveTo(sx, sy, sx, sy + r);
+    g.quadraticCurveTo(sx, sy, sx - r, sy); g.quadraticCurveTo(sx, sy, sx, sy - r); g.fill();
   }
 
   function draw(s) {
-    // Kliplab: menu links, de Stream-check open rechts
-    const SIDE = 268;
-    g.fillStyle = '#F4F6FB'; g.fillRect(0, 0, W, H);
+    // titelbalk van Windows
+    g.fillStyle = K.titel; g.fillRect(0, 0, W, Y(44));
+    logo(31, 21, 14);
+    tekst('Kliplab', 52, 29, 12, '#FFFFFF');
+    g.strokeStyle = '#E9E8E8'; g.lineWidth = 1.2;
+    g.beginPath(); g.moveTo(X(1127), Y(29)); g.lineTo(X(1139), Y(29)); g.stroke();
+    g.strokeRect(X(1172), Y(23), 11 * S, 11 * S);
+    g.beginPath(); g.moveTo(X(1218), Y(23)); g.lineTo(X(1229), Y(34)); g.moveTo(X(1229), Y(23)); g.lineTo(X(1218), Y(34)); g.stroke();
 
-    // titelbalk
-    g.fillStyle = INK; g.fillRect(0, 0, W, 64);
-    [['#FF6A6A', 34], ['#F6B73C', 62], ['#37D07F', 90]].forEach(([c, x]) => {
-      g.fillStyle = c; g.beginPath(); g.arc(x, 32, 9, 0, Math.PI * 2); g.fill();
+    // zijbalk met menu
+    g.fillStyle = K.zijbalk; g.fillRect(0, Y(44), X(255), H);
+    g.fillStyle = K.hoofd; g.fillRect(X(255), Y(44), W, H);
+    logo(42, 65, 38);
+    tekst('Kliplab', 93, 85, 22, K.wit, 600);
+    tekst('Werkruimte: playingparentsnl  -  v1.2.0', 45, 125, 12, K.grijs, 400, 'left', 'middle', 248);
+    vlak(39, 154, 237, 196, 7, K.knop);
+    ['Overzicht', 'Live-check', 'Clips', 'Posten', 'Opslag', 'Logboek', 'Instellingen'].forEach((n, i) => {
+      tekst(n, 55, 175 + i * 46, 13, i === 0 ? K.wit : K.grijs, i === 0 ? 700 : 400);
     });
-    g.fillStyle = '#FFFFFF'; g.font = `700 27px ${BODY}`;
-    g.textAlign = 'left'; g.textBaseline = 'middle';
-    g.fillText('Kliplab', 120, 33);
-    g.fillStyle = 'rgba(255,255,255,.6)'; g.font = `400 24px ${BODY}`; g.textAlign = 'right';
-    g.fillText('playingparentsnl', W - 30, 33);
-
-    // menu
-    g.fillStyle = '#1D2344'; g.fillRect(0, 64, SIDE, H - 64);
-    g.fillStyle = '#FFFFFF'; g.font = `800 46px ${HEAD}`; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-    g.fillText('Kliplab', 30, 136);
-    g.fillStyle = 'rgba(255,255,255,.62)'; g.font = `400 22px ${BODY}`;
-    g.fillText('Van stream naar clips', 31, 170);
-    MENU.forEach((naam, i) => {
-      const y = 222 + i * 66;
-      const actief = naam === 'Stream-check';
-      if (actief) { g.fillStyle = VIOLET; roundRect(g, 16, y - 25, SIDE - 32, 50, 14); g.fill(); }
-      g.fillStyle = actief ? '#FFFFFF' : 'rgba(255,255,255,.74)';
-      g.font = `700 24px ${BODY}`; g.textBaseline = 'middle';
-      g.fillText(naam, 34, y + 1);
-    });
+    vlak(39, 705, 237, 783, 8, K.kaart);
+    g.globalAlpha = s.solved > 0 ? 1 : 0.45 + 0.55 * Math.abs(Math.sin(s.phase * 3));
+    g.fillStyle = K.lime; g.beginPath(); g.arc(X(58), Y(727), 3.6 * S * 1.2, 0, Math.PI * 2); g.fill();
+    g.globalAlpha = 1;
+    tekst('Clip-hulp', 71, 727, 13, K.wit, 600);
+    g.globalAlpha = s.solved;
+    tekst('Alles is bij. Kliplab wacht op je', 55, 754, 12, K.grijs, 400, 'left', 'middle', 232);
+    tekst('volgende stream.', 55, 770, 12, K.grijs);
+    g.globalAlpha = 1;
 
     // kop
-    const X = SIDE + 32;
-    g.fillStyle = INK; g.font = `800 42px ${HEAD}`; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-    g.fillText('Klaar om live te gaan?', X, 128);
+    tekst('dinsdag 1 december', 286, 73, 12, K.grijs);
+    tekst('Goedemiddag, freddy de clipper baas', 286, 113, 28, K.wit, 600, 'left', 'alphabetic');
 
-    // de vier controles, met een rondje (bezig) of vinkje (in orde) voor de naam
-    for (let i = 0; i < CHECKS.length; i++) {
-      const y = 158 + i * 92, cy = y + 39, ix = X + 36;
-      g.fillStyle = '#FFFFFF'; roundRect(g, X, y, 420, 78, 16); g.fill();
-      g.strokeStyle = '#D9DFEE'; g.lineWidth = 2; g.stroke();
-      g.fillStyle = INK; g.font = `700 30px ${BODY}`; g.textAlign = 'left'; g.textBaseline = 'middle';
-      g.fillText(CHECKS[i], X + 76, cy + 1);
+    // kaart: Clip-hulp
+    vlak(285, 150, 590, 364, 12, K.kaart);
+    tekst('Clip-hulp', 308, 180, 16, K.wit, 600);
+    tekst('Draait', 309, 217, 20, K.lime, 600);
+    knop(305, 425, 246, 286, 'Starten', true);
+    knop(433, 553, 246, 286, 'Stoppen', false);
+    vlak(305, 312, 318, 325, 2, '#005FB8');
+    vinkje(311.5, 318.5, 0.75 * S * 1.4, '#FFFFFF');
+    tekst('Vanzelf starten met de computer', 322, 318, 13, '#C9CED6', 400, 'left', 'middle', 580);
+
+    // kaart: Laatste stream (de stappen komen een voor een binnen)
+    vlak(606, 150, 902, 364, 12, K.kaart);
+    tekst('Laatste stream', 629, 180, 16, K.wit, 600);
+    tekst('dinsdag 1 december, 01:44', 629, 205, 12, K.grijs);
+    STAPPEN.forEach((stap, i) => {
       const d = s.done[i];
-      if (d < 1) {
-        g.globalAlpha = 1 - d;
-        g.strokeStyle = '#CDD3E4'; g.lineWidth = 6;
-        g.beginPath(); g.arc(ix, cy, 17, 0, Math.PI * 2); g.stroke();
-        const a = s.phase * 5 + i * 1.3;
-        g.strokeStyle = VIOLET; g.lineCap = 'round';
-        g.beginPath(); g.arc(ix, cy, 17, a, a + 1.7); g.stroke(); g.lineCap = 'butt';
-        g.globalAlpha = 1;
+      if (d <= 0) return;
+      const y = [235, 271, 306, 342][i];
+      g.globalAlpha = clamp(d * 1.4);
+      vinkje(635, y, easeOutBack(clamp(d)) * S * 1.4, K.wit);
+      g.save(); g.translate((1 - easeOutCubic(clamp(d))) * -10, 0);
+      tekst(stap, 650, y, 13, K.wit);
+      g.restore();
+      g.globalAlpha = 1;
+    });
+
+    // kaart: Opslag
+    vlak(918, 150, 1215, 364, 12, K.kaart);
+    tekst('Opslag', 941, 180, 16, K.wit, 600);
+    tekst('300 GB aan hele opnames', 941, 217, 19, K.wit, 600, 'left', 'middle', 1200);
+    tekst('Nog 507 GB vrij op de schijf', 941, 249, 12, K.grijs);
+    knop(938, 1075, 290, 330, 'Opslag bekijken', false);
+
+    // kaart: Waar staat het systeem?
+    vlak(285, 380, 1215, 515, 12, K.kaart);
+    tekst('Waar staat het systeem?', 308, 409, 16, K.wit, 600);
+    if (s.solved > 0) {
+      g.globalAlpha = s.solved;
+      tekst('Alles is bij. Kliplab wacht op je volgende stream.', 308, 437, 13, K.wit);
+      g.globalAlpha = 1;
+    } else {
+      for (let i = 0; i < 3; i++) { // bezig: drie puntjes
+        g.globalAlpha = 0.35 + 0.65 * Math.max(0, Math.sin(s.phase * 5 - i * 0.7));
+        g.fillStyle = K.grijs; g.beginPath(); g.arc(X(312 + i * 10), Y(437), 2.6 * S * 1.2, 0, Math.PI * 2); g.fill();
       }
-      if (d > 0) {
-        const k = easeOutBack(clamp(d));
-        g.save(); g.translate(ix, cy); g.scale(k, k);
-        g.fillStyle = GREEN; g.beginPath(); g.arc(0, 0, 20, 0, Math.PI * 2); g.fill();
-        g.strokeStyle = '#FFFFFF'; g.lineWidth = 5.5; g.lineCap = 'round'; g.lineJoin = 'round';
-        g.beginPath(); g.moveTo(-9, 1); g.lineTo(-2.5, 7.5); g.lineTo(10, -7); g.stroke();
-        g.restore();
-      }
+      g.globalAlpha = 1;
     }
 
-    // een ring die volloopt, en de status eronder
-    const cx = 874, cy = 322, R = 94;
-    const klaar = s.done.reduce((n, d) => n + d, 0) / CHECKS.length;
-    g.lineCap = 'round';
-    g.strokeStyle = '#E2E6F1'; g.lineWidth = 19;
-    g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke();
-    g.strokeStyle = s.solved > 0 ? GREEN : VIOLET;
-    g.beginPath(); g.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0.001, klaar)); g.stroke();
-    g.lineCap = 'butt';
-    if (s.solved > 0) {
-      const k = easeOutBack(clamp(s.solved));
-      g.save(); g.translate(cx, cy); g.scale(k, k);
-      g.fillStyle = GREEN; g.beginPath(); g.arc(0, 0, 64, 0, Math.PI * 2); g.fill();
-      g.strokeStyle = '#FFFFFF'; g.lineWidth = 13; g.lineCap = 'round'; g.lineJoin = 'round';
-      g.beginPath(); g.moveTo(-28, 2); g.lineTo(-8, 22); g.lineTo(29, -21); g.stroke();
-      g.restore();
-    } else {
-      const n = s.done.filter((d) => d >= 1).length;
-      g.fillStyle = INK; g.font = `800 62px ${HEAD}`; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-      g.fillText(`${n}/4`, cx, cy + 18);
-      g.fillStyle = '#6B7392'; g.font = `400 22px ${BODY}`;
-      g.fillText('controles', cx, cy + 48);
-    }
-    pill(cx, 470, s.solved > 0.5 ? 'Opgelost' : 'In behandeling',
-      s.solved > 0.5 ? GREEN : AMBER, s.solved > 0.5 ? GREEN_SOFT : AMBER_SOFT, 1);
+    // kaart: Mappen
+    vlak(285, 531, 1215, 777, 12, K.kaart);
+    tekst('Mappen', 308, 559, 16, K.wit, 600);
+    [[305, 425, 'AI-clips'], [433, 553, 'F9-clips'], [561, 705, 'Clips voor socials'], [713, 851, 'Vandaag posten'],
+      [859, 985, 'Hele opnames'], [993, 1113, 'Hele streams']].forEach(([a, b, t]) => knop(a, b, 578, 618, t, false));
 
     texture.needsUpdate = true;
   }
@@ -321,18 +351,6 @@ export async function start(stage, opties = {}) {
     camera.updateProjectionMatrix();
   }
 
-  // Lettertypes van de site laden voor de tekst op het scherm
-  if (document.fonts && document.fonts.load) {
-    await Promise.race([
-      Promise.all([
-        document.fonts.load(`800 50px ${HEAD}`),
-        document.fonts.load(`700 30px ${BODY}`),
-        document.fonts.load(`400 30px ${BODY}`),
-      ]).catch(() => {}),
-      new Promise((r) => setTimeout(r, 1500)),
-    ]);
-  }
-
   // Toestand
   const state = { done: [1, 0, 0, 0], solved: 0, phase: 0 };
   const startTijd = [-10, null, null, null];
@@ -464,3 +482,6 @@ if (stage && !window.__hero3dHandmatig) {
   if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1200 });
   else setTimeout(go, 200);
 }
+
+// Alleen voor tests: het scherm los tekenen
+export { makeScreen as _scherm };

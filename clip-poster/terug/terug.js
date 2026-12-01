@@ -12,7 +12,11 @@
     document.getElementById('melding').textContent = 'Er kwam geen antwoord van Facebook mee. Probeer het opnieuw vanuit Kliplab.';
     return;
   }
-  var doel = 'http://localhost:53682/instagram/?' + uit.toString();
+  // Kliplab zet de poort waarop hij luistert achter in "state" (bijvoorbeeld ...abc.53682).
+  var poort = 53682;
+  var m = /\.(\d{4,5})$/.exec(uit.get('state') || '');
+  if (m && +m[1] >= 1024 && +m[1] <= 65535) { poort = +m[1]; }
+  var doel = 'http://localhost:' + poort + '/instagram/?' + uit.toString();
   var a = document.getElementById('verder');
   a.href = doel; a.hidden = false;
   window.location.replace(doel);

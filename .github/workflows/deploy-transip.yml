@@ -33,12 +33,12 @@ jobs:
           mkdir -p ~/.ssh && ssh-keyscan -H fredeh.ssh.transip.me >> ~/.ssh/known_hosts 2>/dev/null
           lftp -c "set sftp:connect-program 'ssh -a -x -o StrictHostKeyChecking=yes'; set net:max-retries 2; set net:timeout 30; \
             open --env-password -u freddydenhaancom sftp://fredeh.ssh.transip.me; \
-            rm -r -f www/.git www/.github; rm -f www/README.md www/.gitignore; rm -r -f www/bewaker; \
-            mirror --reverse --delete --verbose -x '^\.git/' -x '^\.github/' -x '^\.gitignore$' -x '^README\.md$' -x '^bewaker/' ./ www"
+            rm -r -f www/.git www/.github; rm -f www/README.md www/.gitignore; rm -r -f www/bewaker www/bron; \
+            mirror --reverse --delete --verbose -x '^\.git/' -x '^\.github/' -x '^\.gitignore$' -x '^README\.md$' -x '^bewaker/' -x '^bron/' ./ www"
       - name: Controleren of de site werkt
         run: |
           sleep 5
-          for u in https://freddydenhaan.com/ https://freddydenhaan.com/clip-poster/ https://freddydenhaan.com/clip-poster/handleiding.html https://freddydenhaan.com/assets/img/clip-poster.png; do
+          for u in https://freddydenhaan.com/ https://freddydenhaan.com/clip-poster/ https://freddydenhaan.com/clip-poster/handleiding.html https://freddydenhaan.com/assets/img/clip-poster.png https://freddydenhaan.com/assets/js/hero3d.js https://freddydenhaan.com/assets/img/laptop-3d.webp; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "$u"); echo "$code  $u"
             [ "$code" = "200" ] || exit 1
           done

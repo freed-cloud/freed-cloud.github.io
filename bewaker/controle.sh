@@ -15,7 +15,7 @@ code()  { curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$1"; }
 
 [ "${PROEF_ALARM:-}" = "true" ] && { echo "## Proef" >> "$RAPPORT"; fout "PROEF: dit is een testmelding van de bewaker (er is niets aan de hand)"; }
 echo "## Bereikbaarheid" >> "$RAPPORT"
-for p in / /clip-poster/ /clip-poster/handleiding.html /clip-poster/privacy.html /style.css /app.js /assets/img/clip-poster.png; do
+for p in / /clip-poster/ /clip-poster/handleiding.html /clip-poster/privacy.html /style.css /app.js /assets/js/hero3d.js /assets/img/clip-poster.png /assets/img/laptop-3d.webp; do
   c=$(code "$SITE$p")
   if [ "$c" = "200" ]; then ok "$p werkt ($c)"; else fout "$p geeft $c in plaats van 200"; fi
 done
@@ -45,7 +45,7 @@ done
 if echo "$H" | grep -qiE '^(server: .*[0-9]|x-powered-by)'; then let_op "server verraadt softwareversie: $(echo "$H" | grep -iE '^(server|x-powered-by):' | head -2 | tr '\n' ' ')"; else ok "geen softwareversie zichtbaar"; fi
 
 echo "## Geheime en verborgen bestanden" >> "$RAPPORT"
-for p in /.git/HEAD /.git/config /.htaccess /.env /.github/workflows/deploy-transip.yml /bewaker/controle.sh /README.md /index.php /phpinfo.php /wp-login.php; do
+for p in /.git/HEAD /.git/config /.htaccess /.env /.github/workflows/deploy-transip.yml /bewaker/controle.sh /bron/package.json /README.md /index.php /phpinfo.php /wp-login.php; do
   c=$(code "$SITE$p")
   if [ "$c" = "200" ]; then fout "$p is openbaar te lezen"; else ok "$p niet bereikbaar ($c)"; fi
 done
@@ -54,7 +54,7 @@ if curl -s --max-time 20 "$SITE/assets/" | grep -qi 'index of'; then fout "mappe
 echo "## Inhoud onveranderd (tegen hacken/defacement)" >> "$RAPPORT"
 leeftijd=$(( $(date +%s) - $(git log -1 --format=%ct) ))
 if [ "$leeftijd" -lt 1200 ]; then let_op "laatste wijziging is net gepusht; vergelijken met GitHub wordt overgeslagen tot de upload klaar is"; fi
-for f in index.html clip-poster/index.html clip-poster/handleiding.html clip-poster/privacy.html style.css app.js .htaccess; do
+for f in index.html clip-poster/index.html clip-poster/handleiding.html clip-poster/privacy.html style.css app.js assets/js/hero3d.js .htaccess; do
   [ "$f" = ".htaccess" ] && continue
   [ "$leeftijd" -lt 1200 ] && continue
   verwacht=$(sha256sum "$f" | cut -c1-64)
@@ -68,7 +68,7 @@ done
 if [ -n "${LFTP_PASSWORD:-}" ] && command -v lftp >/dev/null; then
   lftp -c "set sftp:connect-program 'ssh -a -x -o StrictHostKeyChecking=accept-new'; set net:max-retries 2; set net:timeout 30; open --env-password -u freddydenhaancom sftp://fredeh.ssh.transip.me; find www" 2>/dev/null \
     | sed -n 's#^www/##p' | grep -v '/$' | grep -v '^$' | sort > op-server.txt
-  git ls-files | grep -vE '^(\.git|\.github/|README\.md$|bewaker/)' | sort > in-github.txt
+  git ls-files | grep -vE '^(\.git|\.github/|README\.md$|bewaker/|bron/)' | sort > in-github.txt
   if [ -s op-server.txt ]; then
     extra=$(comm -23 op-server.txt in-github.txt | grep -v '^\.well-known/' | head -10)
     if [ -n "$extra" ]; then fout "onbekende bestanden op de server: $(echo $extra)"; else ok "geen onbekende bestanden op de server ($(wc -l < op-server.txt) bestanden)"; fi

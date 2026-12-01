@@ -52,12 +52,23 @@ p{margin:0 0 1rem;max-width:66ch}
 .btn.big{padding:1rem 1.6rem;font-size:1.1rem}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
 
-/* hero */
+/* hero: tekst links, rechts de 3D-laptop met de melding ervoor */
 .hero{padding:3.5rem 0 4.5rem}
-.hero .wrap{display:grid;grid-template-columns:1.25fr .9fr;gap:3.5rem;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;grid-template-areas:"text stage" "text ticket";column-gap:3rem;align-items:center}
+.hero-text{grid-area:text}
 .hero h1{font-size:clamp(2.8rem,7.2vw,5.6rem);font-weight:780;letter-spacing:-.045em;line-height:.95;margin-bottom:1.4rem;font-variation-settings:"opsz" 96}
 .hero .lead{font-size:1.25rem;color:var(--muted);max-width:34ch}
-@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:2.5rem}}
+@media (max-width:860px){.hero{padding-top:.5rem}.hero .wrap{grid-template-columns:1fr;grid-template-areas:"stage" "text" "ticket";row-gap:2rem}}
+
+/* 3D-laptop. De afbeelding staat er meteen; de 3D-versie komt er zacht overheen zodra hij klaar is. */
+.stage{grid-area:stage;position:relative;width:100%;aspect-ratio:5/4;align-self:end;pointer-events:none;isolation:isolate}
+.stage::before{content:"";position:absolute;inset:8% 2% 6%;border-radius:50%;background:radial-gradient(closest-side,rgba(91,59,224,.30),rgba(91,59,224,.10) 60%,rgba(91,59,224,0));z-index:-1}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.stage canvas{opacity:0;transition:opacity .6s ease}
+.stage.is-3d canvas{opacity:1}
+.stage.is-3d img{opacity:0;transition:opacity .6s .15s ease}
+@media (min-width:861px){.hero .stage{transform:translateY(-7%)}}
+@media (max-width:860px){.stage{max-width:560px;justify-self:center}}
 
 /* ticket: het terugkerende element */
 .ticket{position:relative;background:var(--sheet);border-radius:var(--radius-ticket);padding:1.4rem 1.5rem 1.4rem 1.9rem;box-shadow:0 1px 0 var(--line),0 12px 28px -18px rgba(21,26,51,.35)}
@@ -78,8 +89,9 @@ p{margin:0 0 1rem;max-width:66ch}
 .tech{color:var(--muted);font-size:.93rem;margin-top:.9rem}
 @media (max-width:520px){.ticket dl{grid-template-columns:1fr;gap:.1rem}.ticket dd{margin-bottom:.55rem}}
 
-.hero .ticket{transform:rotate(1.2deg)}
+.hero .ticket{grid-area:ticket;align-self:start;transform:rotate(1.2deg);margin:-27% 0 0 9%;z-index:1}
 .hero .ticket h3{font-size:1.55rem}
+@media (max-width:860px){.hero .ticket{margin:0}}
 
 /* secties */
 section{padding:4.5rem 0}
@@ -157,6 +169,26 @@ code{font-family:Consolas,ui-monospace,monospace;background:var(--sheet);border:
 pre{background:var(--sheet);border:1px solid var(--line);border-radius:var(--radius-small);padding:1rem;overflow:auto;max-width:74ch}
 .prose h2{margin-top:2.4rem}
 .prose h3{margin-top:1.6rem;margin-bottom:.4rem}
+
+/* Beweging: alleen voor wie in zijn instellingen niet "minder beweging" heeft gekozen.
+   app.js geeft onderdelen die nog onder beeld staan de klasse .reveal, en .in zodra ze in beeld komen. */
+@media (prefers-reduced-motion:no-preference){
+  .hero-text>*{animation:op .8s cubic-bezier(.2,.7,.2,1) both}
+  .hero .lead{animation-delay:.08s}
+  .hero .actions{animation-delay:.16s}
+  .hero .ticket{animation:landt .9s .3s cubic-bezier(.2,.8,.2,1) both}
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.09s}
+  .reveal.d2{transition-delay:.18s}
+  .reveal.d3{transition-delay:.27s}
+  .reveal.in .status.done{animation:stempel .6s .45s cubic-bezier(.2,1.5,.4,1) both}
+  .status.open::before,.status.busy::before{animation:knipper 1.8s ease-in-out infinite}
+}
+@keyframes op{from{opacity:0;transform:translateY(18px)}}
+@keyframes landt{from{opacity:0;transform:translateY(-18px) rotate(-3deg)}}
+@keyframes stempel{0%{opacity:0;transform:scale(1.8) rotate(-10deg)}100%{opacity:1;transform:none}}
+@keyframes knipper{50%{opacity:.3}}
 
 /* Vaardigheden per niveau */
 .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}

@@ -1,0 +1,12 @@
+{
+  "name": "freddydenhaan-hero3d",
+  "private": true,
+  "description": "Bouwt assets/js/hero3d.js (de 3D-laptop bovenaan de site) uit bron/hero3d.js",
+  "scripts": {
+    "bouw": "esbuild hero3d.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=../assets/js/hero3d.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  }
+}

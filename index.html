@@ -33,13 +33,16 @@
 
 <header class="hero">
   <div class="wrap">
-    <div>
+    <div class="hero-text">
       <h1>Ik los het op. Nu met techniek.</h1>
       <p class="lead">Tien jaar achter de bar, in winkels en in het magazijn. Nu bouw ik mijn eigen tools en zoek ik een BBL-plek in IT-support in de regio Venlo.</p>
       <div class="actions">
         <a class="btn solid big" href="#projecten">Bekijk wat ik heb opgelost</a>
         <a class="btn big" href="#contact">Neem contact op</a>
       </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <img src="assets/img/laptop-3d.webp" srcset="assets/img/laptop-3d-640.webp 640w, assets/img/laptop-3d.webp 1100w" sizes="(max-width: 860px) min(92vw, 560px), 540px" width="1100" height="880" alt="" decoding="async">
     </div>
     <article class="ticket" aria-label="Openstaande melding">
       <header><span class="id">Melding van Freddy</span><span class="status open">Open</span></header>
@@ -60,6 +63,16 @@
     <h2>Opgeloste meldingen</h2>
     <p class="intro">Op een servicedesk begint alles met een probleem van iemand. Zo werk ik ook: ik zie iets dat niet goed gaat, zoek uit hoe het beter kan, bouw het en test het. Dit zijn mijn projecten, beschreven zoals een melding.</p>
     <div class="tickets">
+      <article class="ticket wide">
+        <header><span class="id">Stream-tools</span><span class="status done">In gebruik</span></header>
+        <h3>Kliplab: al mijn stream-tools in één app</h3>
+        <dl>
+          <dt>Probleem</dt><dd>De Clip-poster en de Stream-check waren losse programma's, elk met een eigen venster.</dd>
+          <dt>Oplossing</dt><dd>Kliplab: één Windows-app. Na elke stream leest hij de opname uit OBS, laat hij AI de beste momenten kiezen en knipt hij er clips van. Posten, de live-check en de opslag zitten er ook in. Dit is de app op de laptop bovenaan deze pagina.</dd>
+        </dl>
+        <p class="tech">PowerShell, Windows Forms, OBS, AI, YouTube Data API</p>
+      </article>
+
       <article class="ticket wide">
         <header><span class="id">Stream-tools</span><span class="status done">Opgelost</span></header>
         <h3>Clip-poster: clips automatisch op YouTube</h3>
@@ -230,7 +243,7 @@
 </main>
 
 <footer>
-  <div class="wrap"><span>Freddy den Haan, Venlo</span><span>Zelf gebouwd met HTML en CSS, zonder cookies of trackers</span></div>
+  <div class="wrap"><span>Freddy den Haan, Venlo</span><span>Zelf gebouwd met HTML, CSS en JavaScript (3D met three.js), zonder cookies of trackers</span></div>
 </footer>
 </body>
 </html>

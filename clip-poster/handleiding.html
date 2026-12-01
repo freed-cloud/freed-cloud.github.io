@@ -5,8 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Handleiding Clip-poster: YouTube koppelen</title>
-<meta name="description" content="Stap voor stap de Clip-poster koppelen aan je YouTube-kanaal met een eigen gratis Google-project.">
+<title>Handleiding Clip-poster: YouTube, TikTok en Instagram koppelen</title>
+<meta name="description" content="Stap voor stap de Clip-poster koppelen aan YouTube, TikTok en Instagram.">
 <link rel="stylesheet" href="../style.css">
 <script src="../app.js" defer></script>
 </head>
@@ -27,8 +27,8 @@
 
 <header class="page-hero">
   <div class="wrap">
-    <h1>YouTube koppelen</h1>
-    <p class="lead">Je maakt één keer een eigen, gratis Google-project. Daarmee mag de Clip-poster video's op jouw kanaal zetten. Reken op ongeveer 15 minuten.</p>
+    <h1>YouTube, TikTok en Instagram koppelen</h1>
+    <p class="lead">Voor YouTube maak je één keer een eigen, gratis Google-project. Daarmee mag de Clip-poster video's op jouw kanaal zetten. Reken op ongeveer 15 minuten.</p>
   </div>
 </header>
 
@@ -89,6 +89,71 @@
     </ul>
     <div class="note"><strong>Let op:</strong> een video die YouTube om deze reden op privé heeft vergrendeld, kun je niet zelf openbaar maken. Na de audit upload je hem opnieuw. Wacht met automatisch posten tot je project is goedgekeurd, of laat de Clip-poster tot die tijd uploaden als <em>privé</em> om te testen.</div>
 
+    <h2 id="tiktok">TikTok koppelen</h2>
+    <p>Met een eigen TikTok-app post de Clip-poster rechtstreeks naar TikTok. Je ziet bij elke post eerst een venster met een voorbeeld, de titel, wie de video mag zien en een vinkje voor reclame. Pas als je op <em>Posten naar TikTok</em> klikt, gaat de video naar TikTok. Automatisch posten zonder dat je het ziet staat TikTok niet toe.</p>
+    <ol class="howto">
+      <li>
+        <h3>Maak een TikTok-app</h3>
+        <ul>
+          <li>Ga naar <a href="https://developers.tiktok.com/" rel="noopener noreferrer">developers.tiktok.com</a>, log in en maak een app aan (<em>Manage apps</em>).</li>
+          <li>Vul de naam, een icoon, een korte beschrijving en de categorie in. Bij <em>Terms of Service URL</em> en <em>Privacy Policy URL</em> kun je <a href="voorwaarden.html">de voorwaarden</a> en <a href="privacy.html">het privacybeleid</a> gebruiken. Kies als platform <em>Desktop</em>.</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Zet Login Kit en de Content Posting API aan</h3>
+        <ul>
+          <li>Voeg de producten <em>Login Kit</em> en <em>Content Posting API</em> toe. Zet bij Content Posting API <em>Direct Post</em> aan.</li>
+          <li>Zet bij Login Kit (Desktop) deze redirect URI: <code>http://127.0.0.1:53682/tiktok/</code></li>
+          <li>Controleer dat de scopes <code>user.info.basic</code> en <code>video.publish</code> erbij staan.</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Koppel in de Clip-poster</h3>
+        <ul>
+          <li>Klik onderaan op <em>Socials koppelen</em>, vul bij TikTok de <em>Client key</em> en <em>Client secret</em> van je app in en klik op <em>TikTok koppelen</em>.</li>
+          <li>Log in bij TikTok in je browser en geef toestemming.</li>
+        </ul>
+      </li>
+    </ol>
+    <h3 id="tiktok-audit">Openbaar posten: de TikTok-goedkeuring</h3>
+    <p>Zolang TikTok je app niet heeft goedgekeurd, kun je alleen posten met <em>Alleen ik</em> en moet je TikTok-account op privé staan. Video's die je zo post blijven privé, ook na de goedkeuring. Zo vraag je de goedkeuring aan:</p>
+    <ul class="plain">
+      <li>Dien de app in voor de review (<em>Submit for review</em>) met een korte demovideo waarin je laat zien hoe je inlogt en een video post via het postvenster.</li>
+      <li>Vraag daarna de audit van de Content Posting API aan via het formulier op developers.tiktok.com.</li>
+      <li>Zet na de goedkeuring in <em>Socials koppelen</em> het vinkje <em>Mijn TikTok-app is goedgekeurd</em> aan.</li>
+    </ul>
+    <div class="note"><strong>Let op:</strong> TikTok keurt geen apps goed die alleen bedoeld zijn om naar je eigen account te posten. De app moet bedoeld zijn voor andere makers. Gebruik je de Clip-poster alleen voor jezelf, dan blijft TikTok handwerk: zonder koppeling zet de Clip-poster de video en tekst voor je klaar.</div>
+
+    <h2 id="instagram">Instagram koppelen</h2>
+    <p>De Clip-poster zet clips als Reel op Instagram via de officiële Instagram Graph API van Meta. Voor je eigen account is geen review door Meta nodig. Je kunt Instagram ook laten meegaan met automatisch posten.</p>
+    <ol class="howto">
+      <li>
+        <h3>Maak je Instagram professioneel</h3>
+        <ul>
+          <li>Zet je Instagram-account om naar een professioneel account (<em>Creator</em> of <em>Bedrijf</em>) in de Instagram-app.</li>
+          <li>Koppel het aan een Facebook-pagina die je beheert. Heb je nog geen pagina, maak er dan een aan.</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Maak een Meta-app</h3>
+        <ul>
+          <li>Ga naar <a href="https://developers.facebook.com/" rel="noopener noreferrer">developers.facebook.com</a> en maak een app met de use case <em>Berichten en content beheren op Instagram</em>, met de API-instelling via Facebook-login.</li>
+          <li>Voeg de permissies <code>instagram_basic</code>, <code>instagram_content_publish</code>, <code>pages_show_list</code>, <code>pages_read_engagement</code> en <code>business_management</code> toe.</li>
+          <li>Zet bij de instellingen van Facebook Login deze geldige OAuth-omleidings-URI: <code>https://freddydenhaan.com/clip-poster/terug/instagram.html</code> (die pagina stuurt het inloggen door naar de Clip-poster op je pc)</li>
+          <li>Noteer de App-ID en het App-geheim (bij <em>App-instellingen &gt; Basis</em>).</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Koppel in de Clip-poster</h3>
+        <ul>
+          <li>Klik onderaan op <em>Socials koppelen</em>, vul bij Instagram de App-ID en het App-geheim in en klik op <em>Instagram koppelen</em>.</li>
+          <li>Log in bij Facebook, kies je pagina en je Instagram-account en geef toestemming.</li>
+          <li>Wil je dat automatisch posten ook naar Instagram gaat, zet dan het vinkje aan.</li>
+        </ul>
+      </li>
+    </ol>
+    <p>De knoppen van Meta en TikTok veranderen soms van naam of plek. Lukt een stap niet, kijk dan in het <em>Logboek</em> wat er misging.</p>
+
     <h2>Clips klaarzetten</h2>
     <p>Zet per clip een video en een tekstbestand met precies dezelfde naam in de map <em>Vandaag posten</em> (knop <em>Clipsmap</em> opent hem):</p>
 <pre>3 - Clutch in de laatste ronde.mp4
@@ -107,7 +172,7 @@ Eén tegen drie en toch gewonnen! #valorant #clutch</pre>
 </main>
 
 <footer>
-  <div class="wrap"><span>Clip-poster door <a href="../">Freddy den Haan</a>, Venlo</span><span><a href="privacy.html">Privacybeleid</a></span></div>
+  <div class="wrap"><span>Clip-poster door <a href="../">Freddy den Haan</a>, Venlo</span><span><a href="privacy.html">Privacybeleid</a> · <a href="voorwaarden.html">Voorwaarden</a></span></div>
 </footer>
 </body>
 </html>

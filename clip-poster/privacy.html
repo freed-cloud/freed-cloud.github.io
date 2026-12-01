@@ -28,7 +28,7 @@
 <header class="page-hero">
   <div class="wrap">
     <h1>Privacybeleid</h1>
-    <p class="lead">Clip-poster, laatst bijgewerkt op 27 november 2026 (versie 3).</p>
+    <p class="lead">Clip-poster (onderdeel van Kliplab), laatst bijgewerkt op 1 december 2026 (versie 4). <a href="#english">English version below.</a></p>
   </div>
 </header>
 <main id="inhoud">
@@ -36,30 +36,46 @@
   <div class="wrap prose">
 
     <h3>Wie</h3>
-    <p>Clip-poster is gemaakt door Freddy den Haan (Venlo) en is gratis en open source. Iedereen die hem downloadt, gebruikt hem op de eigen pc met een eigen Google-project. Contact: <a href="mailto:freddy.fdh@gmail.com">freddy.fdh@gmail.com</a>.</p>
+    <p>Clip-poster is gemaakt door Freddy den Haan (Venlo) en is gratis en open source. Iedereen die hem downloadt, gebruikt hem op de eigen pc met een eigen Google-project, en als de gebruiker dat wil een eigen TikTok-app en Meta-app. Contact: <a href="mailto:freddy.fdh@gmail.com">freddy.fdh@gmail.com</a>.</p>
     <p>Clip-poster heeft geen server en geen account bij mij. Ik krijg geen gegevens van gebruikers: geen video's, geen inloggegevens, geen cijfers en geen gebruiksstatistieken.</p>
 
     <h3>Welke gegevens</h3>
     <p>Clip-poster vraagt via Google OAuth toestemming om video's te uploaden naar het YouTube-kanaal van de ingelogde gebruiker (scope <code>youtube.upload</code>) en om de openbare cijfers (weergaven en likes) van de zelf geposte video's te lezen (scope <code>youtube.readonly</code>). Het programma ziet je Google-wachtwoord nooit.</p>
     <p>Het programma gebruikt alleen de videobestanden, titels en beschrijvingen die de gebruiker zelf kiest om te uploaden, en de cijfers van die eigen video's om te laten zien welke posttijden het best werken.</p>
 
+    <h4>TikTok</h4>
+    <p>Als de gebruiker TikTok koppelt, vraagt Clip-poster via TikTok Login Kit toestemming voor de scopes <code>user.info.basic</code> (naam, gebruikersnaam en profielfoto, om te laten zien naar welk account wordt gepost) en <code>video.publish</code> (video's posten). Bij elke post haalt het programma bij TikTok op welke zichtbaarheid en interacties voor het account mogelijk zijn. Een video wordt pas naar TikTok gestuurd nadat de gebruiker in het postvenster op <em>Posten naar TikTok</em> heeft geklikt.</p>
+    <h4>Instagram</h4>
+    <p>Als de gebruiker Instagram koppelt, vraagt Clip-poster via Facebook Login toestemming voor <code>instagram_basic</code>, <code>instagram_content_publish</code>, <code>pages_show_list</code>, <code>pages_read_engagement</code> en <code>business_management</code>. Die zijn nodig om het Instagram-account te vinden dat aan de Facebook-pagina van de gebruiker is gekoppeld en om daar Reels op te zetten. Het programma leest geen berichten, reacties of volgers.</p>
+
     <h3>Opslag</h3>
-    <p>De inlogsleutel van Google wordt alleen op de eigen Windows-pc van de gebruiker bewaard, versleuteld met Windows-versleuteling (DPAPI). Er is geen server: gegevens worden nergens anders opgeslagen.</p>
+    <p>De inlogsleutels van Google, TikTok en Instagram en de app-geheimen worden alleen op de eigen Windows-pc van de gebruiker bewaard, versleuteld met Windows-versleuteling (DPAPI). Er is geen server: gegevens worden nergens anders opgeslagen.</p>
 
     <h3>Delen</h3>
-    <p>Clip-poster deelt of verkoopt geen gegevens. Video's gaan alleen naar YouTube, op verzoek van de gebruiker. Als de gebruiker zelf telefoonmeldingen aanzet, stuurt het programma korte meldingen (bijvoorbeeld de link naar een net geposte video of een foutmelding) via de dienst ntfy.sh naar een onderwerp dat alleen de gebruiker kent. Cijfers uit YouTube worden niet verstuurd en alleen op de eigen pc getoond. Het gebruik van gegevens uit Google API's voldoet aan het <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, inclusief de eisen voor beperkt gebruik (Limited Use).</p>
+    <p>Clip-poster deelt of verkoopt geen gegevens. Video's gaan alleen naar YouTube, TikTok en Instagram, op verzoek van de gebruiker. Als de gebruiker zelf telefoonmeldingen aanzet, stuurt het programma korte meldingen (bijvoorbeeld de link naar een net geposte video of een foutmelding) via de dienst ntfy.sh naar een onderwerp dat alleen de gebruiker kent. Cijfers uit YouTube worden niet verstuurd en alleen op de eigen pc getoond. Het gebruik van gegevens uit Google API's voldoet aan het <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, inclusief de eisen voor beperkt gebruik (Limited Use).</p>
 
     <h3>Toegang intrekken</h3>
-    <p>Je kunt de toegang van Clip-poster op elk moment intrekken via <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Verwijder daarna de opgeslagen inlogsleutel door de map <code>%APPDATA%\ClipPoster</code> op je pc te verwijderen.</p>
+    <p>Je kunt de toegang van Clip-poster op elk moment intrekken: voor Google via <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, voor TikTok in de TikTok-app bij <em>Instellingen &gt; Beveiliging &gt; Apps en services</em>, en voor Instagram op Facebook bij <em>Instellingen &gt; Bedrijfsintegraties</em>.</p>
+    <h3 id="verwijderen">Gegevens verwijderen</h3>
+    <p>Omdat er geen server is, staan er bij mij geen gegevens om te verwijderen. Op je eigen pc verwijder je alles door in Clip-poster op <em>Ontkoppelen</em> te klikken (TikTok en Instagram) en de map <code>%APPDATA%\ClipPoster</code> te verwijderen. Video's die al gepost zijn, verwijder je zelf op YouTube, TikTok of Instagram.</p>
 
     <h3>Vragen</h3>
     <p>Mail naar <a href="mailto:freddy.fdh@gmail.com">freddy.fdh@gmail.com</a>.</p>
+
+    <h2 id="english" lang="en">Privacy policy (English)</h2>
+    <div lang="en">
+    <p>Clip-poster is part of Kliplab, a free and open-source Windows app made by Freddy den Haan (Venlo, the Netherlands). It runs only on the user's own PC. There is no server and no account with me: I receive no videos, login data, statistics or usage data.</p>
+    <p><strong>Data used.</strong> With the user's permission the app uses: Google/YouTube scopes <code>youtube.upload</code> and <code>youtube.readonly</code>; TikTok scopes <code>user.info.basic</code> (to show which account is posting) and <code>video.publish</code> (to post videos); Meta permissions <code>instagram_basic</code>, <code>instagram_content_publish</code>, <code>pages_show_list</code>, <code>pages_read_engagement</code> and <code>business_management</code> (to find the Instagram account linked to the user's Facebook Page and publish Reels). The app only uses the video files, titles and captions the user chooses to post. A video is only sent to TikTok after the user clicks "Post to TikTok" in the post window.</p>
+    <p><strong>Storage.</strong> Access tokens and app secrets are stored only on the user's own Windows PC, encrypted with Windows DPAPI. Nothing is stored anywhere else.</p>
+    <p><strong>Sharing.</strong> No data is shared or sold. Videos only go to YouTube, TikTok and Instagram at the user's request. Optional phone notifications are sent through ntfy.sh to a topic only the user knows. Use of data from Google APIs complies with the Google API Services User Data Policy, including the Limited Use requirements.</p>
+    <p><strong>Revoking access and deleting data.</strong> Revoke access at myaccount.google.com/permissions (Google), in the TikTok app under Settings &gt; Security &gt; Apps and services (TikTok) and on Facebook under Settings &gt; Business integrations (Instagram). To delete all local data, click "Disconnect" in the app and delete the folder <code>%APPDATA%\ClipPoster</code>. Contact: <a href="mailto:freddy.fdh@gmail.com">freddy.fdh@gmail.com</a>.</p>
+    </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap"><span>Clip-poster door <a href="../">Freddy den Haan</a>, Venlo</span><span><a href="./">Download</a></span></div>
+  <div class="wrap"><span>Clip-poster door <a href="../">Freddy den Haan</a>, Venlo</span><span><a href="voorwaarden.html">Voorwaarden</a> · <a href="./">Download</a></span></div>
 </footer>
 </body>
 </html>

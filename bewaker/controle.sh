@@ -54,14 +54,14 @@ if curl -s --max-time 20 "$SITE/assets/" | grep -qi 'index of'; then fout "mappe
 echo "## Inhoud onveranderd (tegen hacken/defacement)" >> "$RAPPORT"
 leeftijd=$(( $(date +%s) - $(git log -1 --format=%ct) ))
 if [ "$leeftijd" -lt 1200 ]; then let_op "laatste wijziging is net gepusht; vergelijken met GitHub wordt overgeslagen tot de upload klaar is"; fi
-for f in index.html clip-poster/index.html clip-poster/handleiding.html clip-poster/privacy.html style.css app.js .htaccess; do
+for f in index.html clip-poster/index.html clip-poster/handleiding.html clip-poster/privacy.html clip-poster/voorwaarden.html style.css app.js .htaccess; do
   [ "$f" = ".htaccess" ] && continue
   [ "$leeftijd" -lt 1200 ] && continue
   verwacht=$(sha256sum "$f" | cut -c1-64)
   echt=$(curl -s --max-time 20 "$SITE/$f" | sha256sum | cut -c1-64)
   if [ "$verwacht" = "$echt" ]; then ok "$f is precies gelijk aan GitHub"; else fout "$f op de site wijkt af van GitHub (aangepast of nog niet bijgewerkt)"; fi
 done
-for f in index.html clip-poster/index.html clip-poster/handleiding.html clip-poster/privacy.html; do
+for f in index.html clip-poster/index.html clip-poster/handleiding.html clip-poster/privacy.html clip-poster/voorwaarden.html; do
   vreemd=$(curl -s --max-time 20 "$SITE/$f" | grep -oiE '<(script|iframe)[^>]*src="https?://[^"]*' | head -3)
   if [ -n "$vreemd" ]; then fout "$f laadt een script of frame van buiten: $vreemd"; else ok "$f laadt geen scripts van buiten"; fi
 done

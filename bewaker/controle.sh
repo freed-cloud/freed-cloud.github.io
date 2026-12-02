@@ -15,7 +15,7 @@ code()  { curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$1"; }
 
 [ "${PROEF_ALARM:-}" = "true" ] && { echo "## Proef" >> "$RAPPORT"; fout "PROEF: dit is een testmelding van de bewaker (er is niets aan de hand)"; }
 echo "## Bereikbaarheid" >> "$RAPPORT"
-for p in / /clip-poster/ /clip-poster/handleiding.html /clip-poster/privacy.html /style.css /app.js /assets/img/clip-poster.png; do
+for p in / /kliplab/ /clip-poster/ /clip-poster/handleiding.html /clip-poster/privacy.html /style.css /app.js /assets/img/clip-poster.png; do
   c=$(code "$SITE$p")
   if [ "$c" = "200" ]; then ok "$p werkt ($c)"; else fout "$p geeft $c in plaats van 200"; fi
 done

@@ -5,8 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Handleiding Clip-poster: YouTube, TikTok en Instagram koppelen</title>
-<meta name="description" content="Stap voor stap de Clip-poster koppelen aan YouTube, TikTok en Instagram.">
+<title>Handleiding Kliplab: installeren, account en koppelen</title>
+<meta name="description" content="Stap voor stap Kliplab installeren, een account maken en YouTube, Instagram en TikTok koppelen.">
 <link rel="stylesheet" href="../style.css">
 <script src="../app.js" defer></script>
 </head>
@@ -17,9 +17,10 @@
   <div class="wrap">
     <a class="name" href="../">Freddy den Haan</a>
     <ul>
-      <li><a href="./">Clip-poster</a></li>
+      <li><a href="../kliplab/">Kliplab</a></li>
       <li><a href="handleiding.html" aria-current="page">Handleiding</a></li>
       <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="voorwaarden.html">Voorwaarden</a></li>
       <li><a href="../#projecten">Mijn projecten</a></li>
     </ul>
   </div>
@@ -27,135 +28,73 @@
 
 <header class="page-hero">
   <div class="wrap">
-    <h1>YouTube, TikTok en Instagram koppelen</h1>
-    <p class="lead">Voor YouTube maak je één keer een eigen, gratis Google-project. Daarmee mag de Clip-poster video's op jouw kanaal zetten. Reken op ongeveer 15 minuten.</p>
+    <h1>Handleiding Kliplab</h1>
+    <p class="lead">Van installeren tot je eerste clip online, voor Kliplab 1.7.6. Reken op ongeveer 15 minuten. Een eigen Google-, TikTok- of Meta-app is niet meer nodig.</p>
   </div>
 </header>
 
 <main id="inhoud">
   <div class="wrap prose">
-    <p>Waarom een eigen project? Zo gaat de toegang tot je kanaal rechtstreeks van Google naar jouw pc. Niemand anders, ook ik niet, kan erbij.</p>
-
     <ol class="howto">
       <li>
-        <h3>Maak een Google Cloud-project</h3>
+        <h3>Installeer Kliplab</h3>
         <ul>
-          <li>Ga naar <a href="https://console.cloud.google.com/" rel="noopener noreferrer">console.cloud.google.com</a> en log in met het Google-account van je YouTube-kanaal.</li>
-          <li>Klik bovenaan op de projectkeuze en dan op <em>Nieuw project</em>. Noem het bijvoorbeeld <code>Clip-poster</code>. Een betaalaccount is niet nodig.</li>
+          <li>Download de installer op de <a href="../kliplab/">Kliplab-pagina</a> en dubbelklik erop.</li>
+          <li>Meldt Windows "onbekende uitgever", klik dan op <em>Meer informatie</em> en <em>Toch uitvoeren</em>.</li>
         </ul>
       </li>
       <li>
-        <h3>Zet de YouTube Data API aan</h3>
+        <h3>Maak je Kliplab-account</h3>
         <ul>
-          <li>Zoek bovenaan naar <code>YouTube Data API v3</code>, open hem en klik op <em>Inschakelen</em>.</li>
+          <li>Kies <em>Account maken</em>, vul je e-mailadres en een wachtwoord van minstens 10 tekens in.</li>
+          <li>Scan de QR-code met een authenticator-app (bijvoorbeeld Google Authenticator of Microsoft Authenticator) en vul de code van 6 cijfers in.</li>
+          <li>Bewaar de 10 herstelcodes op een veilige plek. Daarmee kom je erin als je je telefoon kwijt bent.</li>
+          <li>Daarna log je in met je wachtwoord en een code uit de app. Je blijft 30 dagen ingelogd.</li>
         </ul>
       </li>
       <li>
-        <h3>Stel het toestemmingsscherm in</h3>
+        <h3>Loop "Aan de slag" door</h3>
+        <p>Kliplab opent met <em>Aan de slag</em>. De knop van de stap die je nu moet doen valt op.</p>
         <ul>
-          <li>Zoek naar <em>Google Auth Platform</em> en klik op <em>Aan de slag</em>.</li>
-          <li>Vul een app-naam in (bijvoorbeeld <code>Clip-poster</code>) en je eigen e-mailadres.</li>
-          <li>Kies bij doelgroep <em>Extern</em>.</li>
-          <li>Ga daarna naar <em>Doelgroep</em> en klik op <em>App publiceren</em>. Blijft de app op "testen" staan, dan moet je na 7 dagen opnieuw inloggen.</li>
+          <li><strong>Jullie kanaal en mappen:</strong> kanaalnaam, waar OBS opneemt en waar Kliplab de clips zet (standaard <em>Video's\Kliplab</em>).</li>
+          <li><strong>OBS koppelen:</strong> Kliplab zoekt OBS, neemt de opnamemap over en stelt de verbinding voor de Live-check zelf in.</li>
+          <li><strong>Onderdelen installeren:</strong> ffmpeg en de momenten-zoeker, eenmalig ongeveer 300 MB.</li>
+          <li><strong>Clip-hulp met Windows laten starten:</strong> dan maakt Kliplab na elke stream vanzelf clips.</li>
+          <li><strong>YouTube koppelen</strong> en <strong>automatisch posten</strong> aanzetten (zie hieronder).</li>
+          <li>Optioneel: <strong>Instagram en TikTok</strong> en <strong>meldingen op je telefoon</strong>.</li>
         </ul>
-      </li>
-      <li>
-        <h3>Maak de sleutel voor de Clip-poster</h3>
-        <ul>
-          <li>Ga naar <em>Clients</em> en klik op <em>Client maken</em>.</li>
-          <li>Kies bij type <em>Desktop-app</em> en klik op <em>Maken</em>.</li>
-          <li>Klik op <em>JSON downloaden</em>. Dit is het bestand <code>client_secret.json</code>. Deel het met niemand.</li>
-        </ul>
-      </li>
-      <li>
-        <h3>Koppel in de Clip-poster</h3>
-        <ul>
-          <li>Klik onderaan op <em>YouTube koppelen</em>, kies <em>Nee</em> (je hebt het bestand al) en kies je <code>client_secret.json</code>.</li>
-          <li>Je browser opent. Kies het account en het kanaal waar je clips op moeten.</li>
-          <li>Google meldt dat de app niet is geverifieerd. Dat klopt: het is je eigen app. Klik op <em>Geavanceerd</em> en dan op <em>Ga naar Clip-poster</em>.</li>
-          <li>Laat beide vinkjes aan (video's uploaden en je eigen cijfers bekijken) en klik op <em>Doorgaan</em>.</li>
-        </ul>
-        <p>Klaar. Bij de eerste upload onthoudt de Clip-poster je kanaal. Gaat een upload later per ongeluk naar een ander kanaal, dan stopt hij.</p>
       </li>
     </ol>
 
-    <h2 id="audit">Video's op openbaar: de YouTube-audit</h2>
-    <p>YouTube zet video's die via een nieuw, nog niet gecontroleerd Google-project worden geüpload op privé. Dat geldt voor elk programma dat de YouTube API gebruikt, niet alleen voor de Clip-poster. De Clip-poster ziet dat en zet het automatisch posten op pauze, zodat er geen rij privévideo's ontstaat.</p>
-    <p>Om dit op te heffen vraag je bij YouTube een gratis controle van je project aan:</p>
+    <h2>YouTube koppelen</h2>
+    <ol class="howto">
+      <li>
+        <h3>Log in bij Google</h3>
+        <ul>
+          <li>Klik in <em>Aan de slag</em> bij YouTube op <em>Koppelen</em> (of later bij <em>Instellingen &gt; Koppelingen</em>).</li>
+          <li>Je browser opent. Kies het Google-account en het kanaal waar je clips op moeten.</li>
+          <li>Meldt Google dat de app nog niet is geverifieerd, klik dan op <em>Geavanceerd</em> en daarna op de link <em>Ga naar ...</em> onderaan. De verificatie door Google loopt nog.</li>
+          <li>Laat alle vinkjes aan (video's uploaden en je eigen cijfers bekijken) en klik op <em>Doorgaan</em>.</li>
+        </ul>
+      </li>
+    </ol>
+    <p>Klaar. Bij de eerste upload onthoudt Kliplab je kanaal. Gaat een upload later per ongeluk naar een ander kanaal, dan stopt Kliplab met posten.</p>
+
+    <h2>Instagram en TikTok</h2>
+    <p>Ook hier is koppelen alleen inloggen: klik bij <em>Instellingen &gt; Koppelingen</em> op <em>Instagram en TikTok koppelen</em>. Meta en TikTok beoordelen Kliplab op dit moment. Tot ze dat hebben goedgekeurd, kunnen nog niet alle accounts koppelen.</p>
     <ul class="plain">
-      <li>Vul het <a href="https://support.google.com/youtube/contact/yt_api_form" rel="noopener noreferrer">YouTube API Services Audit and Quota Extension Form</a> in.</li>
-      <li>Je hebt het projectnummer nodig. Dat staat op het dashboard van je project in Google Cloud.</li>
-      <li>Leg uit dat het om een eigen programma gaat dat alleen naar je eigen kanaal uploadt. Als privacybeleid kun je naar <a href="privacy.html">deze pagina</a> verwijzen.</li>
+      <li><strong>Instagram:</strong> je hebt een professioneel Instagram-account nodig (Creator of Bedrijf) dat aan een Facebook-pagina hangt. Reels kunnen mee met automatisch posten.</li>
+      <li><strong>TikTok:</strong> bij elke post zie je eerst een venster met een voorbeeld, de titel, wie de video mag zien en een vinkje voor reclame. Pas als je op <em>Posten naar TikTok</em> klikt, gaat de video naar TikTok. Volledig automatisch posten staat TikTok niet toe.</li>
+      <li><strong>Zonder TikTok-koppeling</strong> zet Kliplab de video en de tekst voor je klaar: de tekst staat op je klembord en de video is geselecteerd in Verkenner. Sleep hem naar TikTok en plak de tekst.</li>
     </ul>
-    <div class="note"><strong>Let op:</strong> een video die YouTube om deze reden op privé heeft vergrendeld, kun je niet zelf openbaar maken. Na de audit upload je hem opnieuw. Wacht met automatisch posten tot je project is goedgekeurd, of laat de Clip-poster tot die tijd uploaden als <em>privé</em> om te testen.</div>
 
-    <h2 id="tiktok">TikTok koppelen</h2>
-    <p>Met een eigen TikTok-app post de Clip-poster rechtstreeks naar TikTok. Je ziet bij elke post eerst een venster met een voorbeeld, de titel, wie de video mag zien en een vinkje voor reclame. Pas als je op <em>Posten naar TikTok</em> klikt, gaat de video naar TikTok. Automatisch posten zonder dat je het ziet staat TikTok niet toe.</p>
-    <ol class="howto">
-      <li>
-        <h3>Maak een TikTok-app</h3>
-        <ul>
-          <li>Ga naar <a href="https://developers.tiktok.com/" rel="noopener noreferrer">developers.tiktok.com</a>, log in en maak een app aan (<em>Manage apps</em>).</li>
-          <li>Vul de naam, een icoon, een korte beschrijving en de categorie in. Bij <em>Terms of Service URL</em> en <em>Privacy Policy URL</em> kun je <a href="voorwaarden.html">de voorwaarden</a> en <a href="privacy.html">het privacybeleid</a> gebruiken. Kies als platform <em>Desktop</em>.</li>
-        </ul>
-      </li>
-      <li>
-        <h3>Zet Login Kit en de Content Posting API aan</h3>
-        <ul>
-          <li>Voeg de producten <em>Login Kit</em> en <em>Content Posting API</em> toe. Zet bij Content Posting API <em>Direct Post</em> aan.</li>
-          <li>Zet bij Login Kit (Desktop) deze redirect URI (met een sterretje als poort): <code>http://127.0.0.1:*/tiktok/</code></li>
-          <li>Controleer dat de scopes <code>user.info.basic</code> en <code>video.publish</code> erbij staan.</li>
-        </ul>
-      </li>
-      <li>
-        <h3>Koppel in de Clip-poster</h3>
-        <ul>
-          <li>Klik onderaan op <em>Socials koppelen</em>, vul bij TikTok de <em>Client key</em> en <em>Client secret</em> van je app in en klik op <em>TikTok koppelen</em>.</li>
-          <li>Log in bij TikTok in je browser en geef toestemming.</li>
-        </ul>
-      </li>
-    </ol>
-    <h3 id="tiktok-audit">Openbaar posten: de TikTok-goedkeuring</h3>
-    <p>Zolang TikTok je app niet heeft goedgekeurd, kun je alleen posten met <em>Alleen ik</em> en moet je TikTok-account op privé staan. Video's die je zo post blijven privé, ook na de goedkeuring. Zo vraag je de goedkeuring aan:</p>
+    <h2>Clips en posten</h2>
     <ul class="plain">
-      <li>Dien de app in voor de review (<em>Submit for review</em>) met een korte demovideo waarin je laat zien hoe je inlogt en een video post via het postvenster.</li>
-      <li>Vraag daarna de audit van de Content Posting API aan via het formulier op developers.tiktok.com.</li>
-      <li>Zet na de goedkeuring in <em>Socials koppelen</em> het vinkje <em>Mijn TikTok-app is goedgekeurd</em> aan.</li>
+      <li><strong>Clips:</strong> kies per clip <em>Afspelen</em>, <em>Klaarzetten om te posten</em> of <em>Naar prullenbak</em>.</li>
+      <li><strong>Posten:</strong> de wachtrij met per clip de game, titel en score. <em>Post volgende clip</em> zet de bovenste online; met <em>Automatisch posten</em> doet Kliplab dat op vaste tijden, ook als het venster dicht is.</li>
+      <li>Geposte clips gaan vanzelf versleuteld in de kluis. Alleen Kliplab kan ze openen.</li>
     </ul>
-    <div class="note"><strong>Let op:</strong> TikTok keurt geen apps goed die alleen bedoeld zijn om naar je eigen account te posten. De app moet bedoeld zijn voor andere makers. Gebruik je de Clip-poster alleen voor jezelf, dan blijft TikTok handwerk: zonder koppeling zet de Clip-poster de video en tekst voor je klaar.</div>
-
-    <h2 id="instagram">Instagram koppelen</h2>
-    <p>De Clip-poster zet clips als Reel op Instagram via de officiële Instagram Graph API van Meta. Voor je eigen account is geen review door Meta nodig. Je kunt Instagram ook laten meegaan met automatisch posten.</p>
-    <ol class="howto">
-      <li>
-        <h3>Maak je Instagram professioneel</h3>
-        <ul>
-          <li>Zet je Instagram-account om naar een professioneel account (<em>Creator</em> of <em>Bedrijf</em>) in de Instagram-app.</li>
-          <li>Koppel het aan een Facebook-pagina die je beheert. Heb je nog geen pagina, maak er dan een aan.</li>
-        </ul>
-      </li>
-      <li>
-        <h3>Maak een Meta-app</h3>
-        <ul>
-          <li>Ga naar <a href="https://developers.facebook.com/" rel="noopener noreferrer">developers.facebook.com</a> en maak een app met de use case <em>Berichten en content beheren op Instagram</em>, met de API-instelling via Facebook-login.</li>
-          <li>Voeg de permissies <code>instagram_basic</code>, <code>instagram_content_publish</code>, <code>pages_show_list</code>, <code>pages_read_engagement</code> en <code>business_management</code> toe.</li>
-          <li>Zet bij de instellingen van Facebook Login deze geldige OAuth-omleidings-URI: <code>https://freddydenhaan.com/clip-poster/terug/instagram.html</code> (die pagina stuurt het inloggen door naar de Clip-poster op je pc)</li>
-          <li>Noteer de App-ID en het App-geheim (bij <em>App-instellingen &gt; Basis</em>).</li>
-        </ul>
-      </li>
-      <li>
-        <h3>Koppel in de Clip-poster</h3>
-        <ul>
-          <li>Klik onderaan op <em>Socials koppelen</em>, vul bij Instagram de App-ID en het App-geheim in en klik op <em>Instagram koppelen</em>.</li>
-          <li>Log in bij Facebook, kies je pagina en je Instagram-account en geef toestemming.</li>
-          <li>Wil je dat automatisch posten ook naar Instagram gaat, zet dan het vinkje aan.</li>
-        </ul>
-      </li>
-    </ol>
-    <p>De knoppen van Meta en TikTok veranderen soms van naam of plek. Lukt een stap niet, kijk dan in het <em>Logboek</em> wat er misging.</p>
-
-    <h2>Clips klaarzetten</h2>
-    <p>Zet per clip een video en een tekstbestand met precies dezelfde naam in de map <em>Vandaag posten</em> (knop <em>Clipsmap</em> opent hem):</p>
+    <p>Eigen clips toevoegen kan ook: zet een video en een tekstbestand met precies dezelfde naam in de map <em>Vandaag posten</em>.</p>
 <pre>3 - Clutch in de laatste ronde.mp4
 3 - Clutch in de laatste ronde.txt</pre>
     <p>In het tekstbestand staat de tekst met hashtags. De eerste regel wordt de titel als je geen titel opgeeft. Wil je zelf de titel kiezen, gebruik dan dit formaat:</p>
@@ -164,15 +103,14 @@ Clutch in de laatste ronde | Valorant
 
 TEKST:
 Eén tegen drie en toch gewonnen! #valorant #clutch</pre>
-    <p>De game wordt herkend aan de hashtags die je bij <em>Instellingen</em> hebt opgegeven, bijvoorbeeld <code>Valorant: valorant</code>.</p>
 
     <h2>Hulp nodig?</h2>
-    <p>Kijk in het <em>Logboek</em> (knop onderaan) wat er gebeurde, of stel je vraag op <a href="https://github.com/freed-cloud/stream-tools/issues" rel="noopener noreferrer">GitHub</a>.</p>
+    <p>Kijk bij <em>Instellingen</em> in het <em>Logboek</em> wat er gebeurde, of stel je vraag op <a href="https://github.com/freed-cloud/stream-tools/issues" rel="noopener noreferrer">GitHub</a>.</p>
   </div>
 </main>
 
 <footer>
-  <div class="wrap"><span>Clip-poster door <a href="../">Freddy den Haan</a>, Venlo</span><span><a href="privacy.html">Privacybeleid</a> · <a href="voorwaarden.html">Voorwaarden</a></span></div>
+  <div class="wrap"><span>Kliplab door <a href="../">Freddy den Haan</a>, Venlo</span><span><a href="privacy.html">Privacybeleid</a> · <a href="voorwaarden.html">Voorwaarden</a> · <a href="../kliplab/">Download</a></span></div>
 </footer>
 </body>
 </html>

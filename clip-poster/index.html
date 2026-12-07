@@ -5,10 +5,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Clip-poster: gratis je game-clips automatisch op YouTube</title>
-<meta name="description" content="Gratis Windows-programma dat je game-clips in een slimme volgorde automatisch op YouTube Shorts en Instagram zet en met één klik op TikTok. Open source, door Freddy den Haan.">
-<meta property="og:title" content="Clip-poster: gratis je game-clips automatisch op YouTube">
-<meta property="og:image" content="../assets/img/clip-poster.png">
+<title>Clip-poster zit nu in Kliplab</title>
+<meta name="description" content="De Clip-poster is opgegaan in Kliplab: clips uit je stream maken en ze op YouTube Shorts, Instagram en TikTok zetten. Door Freddy den Haan.">
+<meta property="og:title" content="Clip-poster zit nu in Kliplab">
+<meta property="og:image" content="https://freddydenhaan.com/assets/img/kliplab-1.7/posten.jpg">
 <link rel="preload" href="../assets/fonts/plex-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
@@ -21,9 +21,10 @@
   <div class="wrap">
     <a class="name" href="../">Freddy den Haan</a>
     <ul>
-      <li><a href="./" aria-current="page">Clip-poster</a></li>
+      <li><a href="../kliplab/">Kliplab</a></li>
       <li><a href="handleiding.html">Handleiding</a></li>
       <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="voorwaarden.html">Voorwaarden</a></li>
       <li><a href="../#projecten">Mijn projecten</a></li>
     </ul>
   </div>
@@ -31,85 +32,30 @@
 
 <header class="page-hero">
   <div class="wrap">
-    <h1>Clip-poster</h1>
-    <p class="lead">Zet je game-clips automatisch op YouTube Shorts, in een slimme volgorde, en ook op Instagram en TikTok. Gratis, voor Windows.</p>
+    <h1>Clip-poster zit nu in Kliplab</h1>
+    <p class="lead">De Clip-poster is geen los programma meer. Alles wat hij deed, en meer, zit in Kliplab: clips uit je stream maken, de wachtrij, en posten naar YouTube Shorts, Instagram en TikTok.</p>
     <div class="actions">
-      <a class="btn solid big" href="https://github.com/freed-cloud/stream-tools/releases/latest/download/Clip-poster.zip">Download Clip-poster (zip)</a>
+      <a class="btn solid big" href="../kliplab/">Naar Kliplab</a>
       <a class="btn big" href="handleiding.html">Lees de handleiding</a>
     </div>
-    <ul class="meta" aria-label="Kenmerken">
-      <li>Versie 5</li>
-      <li>Windows 10 en 11</li>
-      <li>Niets te installeren</li>
-      <li>Open source (MIT)</li>
-    </ul>
   </div>
 </header>
 
 <main id="inhoud">
-  <div class="wrap">
-    <figure class="shot">
-      <img src="../assets/img/clip-poster.png" width="1028" height="750" alt="Het venster van de Clip-poster. Links de wachtrij: genummerde clips met een gekleurd label per game en per clip of hij al op YouTube en TikTok staat. Rechts de titel, de tekst met hashtags, de knop Post volgende clip en de knop voor automatisch posten.">
-      <figcaption>De wachtrij van ons eigen kanaal playingparentsnl: GTA 6 en Arma Reforger om en om, af en toe Fall Guys ertussen.</figcaption>
-    </figure>
-  </div>
-
   <section>
     <div class="wrap">
-      <h2>Wat hij voor je doet</h2>
-      <ul class="facts">
-        <li><strong>Een wachtrij die zichzelf regelt</strong>Hij zoekt zelf je clips op en post ze per game van oud naar nieuw, en je games om en om.</li>
-        <li><strong>Automatisch posten</strong>Kies je tijden, bijvoorbeeld vier keer per dag. Ook als het venster dicht is.</li>
-        <li><strong>Herkent je games</strong>Aan de hashtags in je tekst. Je stelt zelf in welke games en hashtags.</li>
-        <li><strong>Nooit dubbel of verkeerd</strong>Gaat een upload naar een ander kanaal, of is een clip al gepost? Dan stopt hij en meldt het.</li>
-        <li><strong>TikTok en Instagram</strong>Koppel je eigen TikTok- en Meta-app en post met één klik. Instagram kan ook automatisch mee. Zonder koppeling zet hij TikTok voor je klaar.</li>
-        <li><strong>Meldingen op je telefoon</strong>Met de gratis app ntfy: bij elke post, bij een fout en als de wachtrij leeg raakt.</li>
-        <li><strong>Muziek eronder</strong>Clip met slecht geluid? Hij zet er muziek onder met ffmpeg, zonder kwaliteitsverlies van het beeld.</li>
-        <li><strong>Cijfers</strong>Zie welke game en welk tijdstip de meeste weergaven halen.</li>
-        <li><strong>Jouw gegevens blijven bij jou</strong>Je YouTube-sleutel staat versleuteld op je eigen pc. Er gaat niets naar mij.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap two">
-      <div>
-        <h2>Zo begin je</h2>
-        <ol class="howto">
-          <li><h3>Download en pak uit</h3><p>Klik met rechts op de zip, kies Eigenschappen en vink <em>Blokkering opheffen</em> aan. Pak hem daarna uit, bijvoorbeeld naar Documenten.</p></li>
-          <li><h3>Start de Clip-poster</h3><p>Dubbelklik op <code>Start Clip-poster.bat</code>. Het instelscherm opent vanzelf: vul je kanaal, je games met hashtags en je posttijden in.</p></li>
-          <li><h3>Zet je clips klaar</h3><p>Per clip een video en een tekstbestand met dezelfde naam in de map <em>Vandaag posten</em>:</p><pre>12 - Mijn beste moment.mp4
-12 - Mijn beste moment.txt</pre></li>
-          <li><h3>Koppel YouTube</h3><p>Eenmalig, ongeveer 15 minuten. De <a href="handleiding.html">handleiding</a> neemt je stap voor stap mee.</p></li>
-        </ol>
-      </div>
       <figure class="shot">
-        <img src="../assets/img/instellingen.png" width="660" height="701" alt="Het instelscherm van de Clip-poster met velden voor kanaalnaam, de regel onder elke beschrijving, de map met clips, de games met hashtags, de om-en-om-volgorde en de posttijden." loading="lazy">
-        <figcaption>Het instelscherm opent bij de eerste start vanzelf.</figcaption>
+        <img src="../assets/img/kliplab-1.7/posten.jpg" width="1044" height="788" alt="Scherm Posten in Kliplab 1.7.6: de wachtrij met nummer, game, titel en score, rechts titel en tekst met hashtags en de knop Post op alle socials.">
+        <figcaption>Het posten van de Clip-poster vind je in Kliplab onder <em>Posten</em>.</figcaption>
       </figure>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>Eerlijk vooraf</h2>
-      <ul class="plain">
-        <li><strong>YouTube controleert eerst.</strong> Video's die via een nieuw Google-project worden geüpload, zet YouTube op privé tot dat project een gratis controle (audit) heeft gehad. In de <a href="handleiding.html#audit">handleiding</a> staat hoe je die aanvraagt.</li>
-        <li><strong>TikTok gaat nooit vanzelf.</strong> TikTok wil dat je elke post eerst ziet; daarom post je TikTok met één klik vanuit een eigen venster. Openbaar posten kan pas als TikTok je app heeft goedgekeurd (<a href="handleiding.html#tiktok-audit">uitleg</a>).</li>
-        <li><strong>Instagram via de officiële API.</strong> Je hebt een professioneel Instagram-account nodig dat aan een Facebook-pagina gekoppeld is (<a href="handleiding.html#instagram">uitleg</a>).</li>
-        <li><strong>Je pc moet aan staan</strong> op de posttijden. De Clip-poster is een programma op je eigen pc, geen online dienst.</li>
-        <li><strong>Windows zegt misschien dat het programma onbekend is.</strong> Dat komt doordat het niet door een groot bedrijf is ondertekend. De code is openbaar: je kunt zelf nakijken wat hij doet.</li>
-      </ul>
-      <div class="actions">
-        <a class="btn solid" href="https://github.com/freed-cloud/stream-tools/releases/latest/download/Clip-poster.zip">Download Clip-poster (zip)</a>
-        <a class="btn" href="https://github.com/freed-cloud/stream-tools" rel="noopener noreferrer">Bekijk de code en tests</a>
-      </div>
+      <h2>Gebruik je de losse Clip-poster nog?</h2>
+      <p>Installeer Kliplab. Kliplab neemt de gegevens uit de map van de Clip-poster (<code>%APPDATA%\ClipPoster</code>) bij de eerste start vanzelf over. Koppelen gaat nu met alleen inloggen; een eigen Google-project is niet meer nodig.</p>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap"><span>Clip-poster door <a href="../">Freddy den Haan</a>, Venlo</span><span><a href="privacy.html">Privacybeleid</a></span></div>
+  <div class="wrap"><span>Kliplab door <a href="../">Freddy den Haan</a>, Venlo</span><span><a href="privacy.html">Privacybeleid</a> · <a href="voorwaarden.html">Voorwaarden</a></span></div>
 </footer>
 </body>
 </html>

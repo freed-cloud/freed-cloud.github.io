@@ -5,8 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Privacybeleid Clip-poster – Freddy den Haan</title>
-<meta name="description" content="Privacybeleid van Clip-poster.">
+<title>Privacybeleid Kliplab – Freddy den Haan</title>
+<meta name="description" content="Privacybeleid van Kliplab en de Clip-poster.">
 <link rel="stylesheet" href="../style.css">
 <script src="../app.js" defer></script>
 </head>
@@ -17,9 +17,10 @@
   <div class="wrap">
     <a class="name" href="../">Freddy den Haan</a>
     <ul>
-      <li><a href="./">Clip-poster</a></li>
+      <li><a href="../kliplab/">Kliplab</a></li>
       <li><a href="handleiding.html">Handleiding</a></li>
       <li><a href="privacy.html" aria-current="page">Privacy</a></li>
+      <li><a href="voorwaarden.html">Voorwaarden</a></li>
       <li><a href="../#projecten">Mijn projecten</a></li>
     </ul>
   </div>
@@ -28,7 +29,7 @@
 <header class="page-hero">
   <div class="wrap">
     <h1>Privacybeleid</h1>
-    <p class="lead">Clip-poster (onderdeel van Kliplab), laatst bijgewerkt op 1 december 2026 (versie 4). <a href="#english">English version below.</a></p>
+    <p class="lead">Kliplab (met de Clip-poster), laatst bijgewerkt op 7 december 2026 (versie 5). <a href="#english">English version below.</a></p>
   </div>
 </header>
 <main id="inhoud">
@@ -36,46 +37,64 @@
   <div class="wrap prose">
 
     <h3>Wie</h3>
-    <p>Clip-poster is gemaakt door Freddy den Haan (Venlo) en is gratis en de broncode staat openbaar op GitHub. Iedereen die hem downloadt, gebruikt hem op de eigen pc met een eigen Google-project, en als de gebruiker dat wil een eigen TikTok-app en Meta-app. Contact: <a href="mailto:freddy.fdh@gmail.com">freddy.fdh@gmail.com</a>.</p>
-    <p>Clip-poster heeft geen server en geen account bij mij. Ik krijg geen gegevens van gebruikers: geen video's, geen inloggegevens, geen cijfers en geen gebruiksstatistieken.</p>
+    <p>Kliplab is een gratis Windows-programma van Freddy den Haan (Venlo). De broncode staat openbaar op GitHub. Contact: <a href="mailto:freddy.fdh@gmail.com">freddy.fdh@gmail.com</a>.</p>
+    <p>Kliplab draait op je eigen pc. Je video's worden daar gemaakt en gaan van je pc rechtstreeks naar YouTube, TikTok of Instagram. Daarnaast is er een kleine Kliplab-server voor je account en voor het koppelen van je socials. Hieronder staat precies wat waar staat.</p>
 
-    <h3>Welke gegevens</h3>
-    <p>Clip-poster vraagt via Google OAuth toestemming om video's te uploaden naar het YouTube-kanaal van de ingelogde gebruiker (scope <code>youtube.upload</code>) en om de openbare cijfers (weergaven en likes) van de zelf geposte video's te lezen (scope <code>youtube.readonly</code>). Het programma ziet je Google-wachtwoord nooit.</p>
-    <p>Het programma gebruikt alleen de videobestanden, titels en beschrijvingen die de gebruiker zelf kiest om te uploaden, en de cijfers van die eigen video's om te laten zien welke posttijden het best werken.</p>
+    <h3>Je Kliplab-account</h3>
+    <p>Om Kliplab te gebruiken maak je een account met je e-mailadres, een wachtwoord en een code uit een authenticator-app. Op de Kliplab-server (Cloudflare) bewaar ik daarvoor:</p>
+    <ul class="plain">
+      <li>je e-mailadres;</li>
+      <li>je wachtwoord als hash (PBKDF2, met eigen zout). Je wachtwoord zelf kan niemand teruglezen;</li>
+      <li>het geheim van je authenticator-app, versleuteld;</li>
+      <li>van je herstelcodes en inlogsessies alleen een hash, en hoe vaak er verkeerd is ingelogd (een account gaat na 5 fouten 15 minuten op slot);</li>
+      <li>wanneer het account is gemaakt.</li>
+    </ul>
+    <p>Ik gebruik je e-mailadres alleen voor je account. Ik stuur geen reclame en verkoop of deel het niet.</p>
 
-    <h4>TikTok</h4>
-    <p>Als de gebruiker TikTok koppelt, vraagt Clip-poster via TikTok Login Kit toestemming voor de scopes <code>user.info.basic</code> (naam, gebruikersnaam en profielfoto, om te laten zien naar welk account wordt gepost) en <code>video.publish</code> (video's posten). Bij elke post haalt het programma bij TikTok op welke zichtbaarheid en interacties voor het account mogelijk zijn. Een video wordt pas naar TikTok gestuurd nadat de gebruiker in het postvenster op <em>Posten naar TikTok</em> heeft geklikt.</p>
-    <h4>Instagram</h4>
-    <p>Als de gebruiker Instagram koppelt, vraagt Clip-poster via Facebook Login toestemming voor <code>instagram_basic</code>, <code>instagram_content_publish</code>, <code>pages_show_list</code>, <code>pages_read_engagement</code> en <code>business_management</code>. Die zijn nodig om het Instagram-account te vinden dat aan de Facebook-pagina van de gebruiker is gekoppeld en om daar Reels op te zetten. Het programma leest geen berichten, reacties of volgers.</p>
+    <h3>YouTube, TikTok en Instagram koppelen</h3>
+    <p>Koppelen is alleen inloggen bij Google, TikTok of Meta in je browser. De Kliplab-server houdt de app-geheimen van Kliplab bij zich en ruilt de inlogcode om voor een toegangssleutel. Die sleutel gaat direct naar je pc. De server bewaart geen toegangssleutels, video's of teksten en houdt geen logboek bij van wat je doet. Alleen als er op de server iets misgaat, komt er een technische foutmelding in het logboek van Cloudflare.</p>
+    <p><strong>YouTube.</strong> Kliplab vraagt via Google OAuth toestemming om video's te uploaden naar je kanaal (<code>youtube.upload</code>) en om de cijfers (weergaven en likes) van je eigen video's te lezen (<code>youtube.readonly</code>). Kliplab ziet je Google-wachtwoord nooit.</p>
+    <p><strong>TikTok.</strong> Via TikTok Login Kit vraagt Kliplab <code>user.info.basic</code> (naam, gebruikersnaam en profielfoto, om te laten zien naar welk account je post), <code>video.upload</code> en <code>video.publish</code> (video's naar TikTok sturen). Een video gaat pas naar TikTok als je in het postvenster op <em>Posten naar TikTok</em> klikt.</p>
+    <p><strong>Instagram.</strong> Via Facebook Login vraagt Kliplab toestemming om het Instagram-account te vinden dat aan je Facebook-pagina hangt en daar Reels op te zetten (onder meer <code>instagram_basic</code>, <code>instagram_content_publish</code>, <code>pages_show_list</code>, <code>pages_read_engagement</code> en <code>business_management</code>). Kliplab leest geen berichten, reacties of volgers.</p>
+    <p>Kliplab gebruikt alleen de video's, titels en teksten die je zelf kiest om te posten, en de cijfers van je eigen video's om te laten zien welke posttijden het best werken.</p>
 
-    <h3>Opslag</h3>
-    <p>De inlogsleutels van Google, TikTok en Instagram en de app-geheimen worden alleen op de eigen Windows-pc van de gebruiker bewaard, versleuteld met Windows-versleuteling (DPAPI). Er is geen server: gegevens worden nergens anders opgeslagen.</p>
+    <h3>Op je eigen pc</h3>
+    <p>De toegangssleutels van YouTube, TikTok en Instagram, het OBS-wachtwoord en een eventuele Claude-sleutel staan versleuteld op je eigen Windows-pc (Windows-versleuteling, DPAPI), in de map <code>%APPDATA%\Kliplab</code>. Geposte clips bewaart Kliplab versleuteld in de kluis. Je opnames en clips blijven op je pc.</p>
+
+    <h3>Diensten die je zelf aanzet</h3>
+    <ul class="plain">
+      <li><strong>Telefoonmeldingen.</strong> Zet je die aan, dan stuurt Kliplab korte meldingen (bijvoorbeeld de link naar een net geposte video of een foutmelding) via ntfy.sh naar een onderwerp dat alleen jij kent.</li>
+      <li><strong>Teksten door AI.</strong> Vul je je eigen sleutel van Anthropic (Claude) in, dan stuurt Kliplab per clip zes stilstaande beelden en de uitgeschreven gesproken tekst naar Anthropic. Claude schrijft daar de tekst, de hashtags en de hooktekst bij. Zonder sleutel gebeurt dit niet.</li>
+    </ul>
 
     <h3>Delen</h3>
-    <p>Clip-poster deelt of verkoopt geen gegevens. Video's gaan alleen naar YouTube, TikTok en Instagram, op verzoek van de gebruiker. Als de gebruiker zelf telefoonmeldingen aanzet, stuurt het programma korte meldingen (bijvoorbeeld de link naar een net geposte video of een foutmelding) via de dienst ntfy.sh naar een onderwerp dat alleen de gebruiker kent. Cijfers uit YouTube worden niet verstuurd en alleen op de eigen pc getoond. Het gebruik van gegevens uit Google API's voldoet aan het <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, inclusief de eisen voor beperkt gebruik (Limited Use).</p>
+    <p>Ik deel of verkoop geen gegevens. Video's gaan alleen naar YouTube, TikTok en Instagram, op jouw verzoek. Cijfers uit YouTube worden alleen op je eigen pc getoond. Het gebruik van gegevens uit Google API's voldoet aan het <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, inclusief de eisen voor beperkt gebruik (Limited Use).</p>
 
     <h3>Toegang intrekken</h3>
-    <p>Je kunt de toegang van Clip-poster op elk moment intrekken: voor Google via <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, voor TikTok in de TikTok-app bij <em>Instellingen &gt; Beveiliging &gt; Apps en services</em>, en voor Instagram op Facebook bij <em>Instellingen &gt; Bedrijfsintegraties</em>.</p>
+    <p>Je kunt de toegang van Kliplab op elk moment intrekken: voor Google via <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, voor TikTok in de TikTok-app bij <em>Instellingen &gt; Beveiliging &gt; Apps en services</em>, en voor Instagram op Facebook bij <em>Instellingen &gt; Bedrijfsintegraties</em>.</p>
     <h3 id="verwijderen">Gegevens verwijderen</h3>
-    <p>Omdat er geen server is, staan er bij mij geen gegevens om te verwijderen. Op je eigen pc verwijder je alles door in Clip-poster op <em>Ontkoppelen</em> te klikken (TikTok en Instagram) en de map <code>%APPDATA%\ClipPoster</code> te verwijderen. Video's die al gepost zijn, verwijder je zelf op YouTube, TikTok of Instagram.</p>
+    <p><strong>Je account.</strong> Mail naar <a href="mailto:freddy.fdh@gmail.com">freddy.fdh@gmail.com</a> vanaf het e-mailadres van je account. Ik verwijder dan je account met alles wat erbij hoort van de server.</p>
+    <p><strong>Op je pc.</strong> Klik in Kliplab bij TikTok en Instagram op <em>Ontkoppelen</em>, verwijder Kliplab via Windows en verwijder de map <code>%APPDATA%\Kliplab</code> (bij oude versies <code>%APPDATA%\ClipPoster</code>). Video's die al gepost zijn, verwijder je zelf op YouTube, TikTok of Instagram.</p>
 
-    <h3>Vragen</h3>
-    <p>Mail naar <a href="mailto:freddy.fdh@gmail.com">freddy.fdh@gmail.com</a>.</p>
+    <h3>Je rechten en vragen</h3>
+    <p>Je mag altijd vragen welke gegevens ik van je heb, ze laten aanpassen of laten verwijderen. Mail naar <a href="mailto:freddy.fdh@gmail.com">freddy.fdh@gmail.com</a>. Ben je het niet eens met hoe ik met je gegevens omga, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
 
     <h2 id="english" lang="en">Privacy policy (English)</h2>
     <div lang="en">
-    <p>Clip-poster is part of Kliplab, a free and open-source Windows app made by Freddy den Haan (Venlo, the Netherlands). It runs only on the user's own PC. There is no server and no account with me: I receive no videos, login data, statistics or usage data.</p>
-    <p><strong>Data used.</strong> With the user's permission the app uses: Google/YouTube scopes <code>youtube.upload</code> and <code>youtube.readonly</code>; TikTok scopes <code>user.info.basic</code> (to show which account is posting) and <code>video.publish</code> (to post videos); Meta permissions <code>instagram_basic</code>, <code>instagram_content_publish</code>, <code>pages_show_list</code>, <code>pages_read_engagement</code> and <code>business_management</code> (to find the Instagram account linked to the user's Facebook Page and publish Reels). The app only uses the video files, titles and captions the user chooses to post. A video is only sent to TikTok after the user clicks "Post to TikTok" in the post window.</p>
-    <p><strong>Storage.</strong> Access tokens and app secrets are stored only on the user's own Windows PC, encrypted with Windows DPAPI. Nothing is stored anywhere else.</p>
-    <p><strong>Sharing.</strong> No data is shared or sold. Videos only go to YouTube, TikTok and Instagram at the user's request. Optional phone notifications are sent through ntfy.sh to a topic only the user knows. Use of data from Google APIs complies with the Google API Services User Data Policy, including the Limited Use requirements.</p>
-    <p><strong>Revoking access and deleting data.</strong> Revoke access at myaccount.google.com/permissions (Google), in the TikTok app under Settings &gt; Security &gt; Apps and services (TikTok) and on Facebook under Settings &gt; Business integrations (Instagram). To delete all local data, click "Disconnect" in the app and delete the folder <code>%APPDATA%\ClipPoster</code>. Contact: <a href="mailto:freddy.fdh@gmail.com">freddy.fdh@gmail.com</a>.</p>
+    <p>Kliplab (including Clip-poster) is a free, open-source Windows app made by Freddy den Haan (Venlo, the Netherlands). It runs on the user's own PC: videos are made there and uploaded directly from that PC to YouTube, TikTok or Instagram. A small Kliplab server (Cloudflare) handles the Kliplab account and connecting social accounts.</p>
+    <p><strong>Account.</strong> The server stores the user's email address, a salted PBKDF2 hash of the password, the encrypted authenticator secret, hashes of recovery codes and sessions, failed login counters and the creation date. The email address is only used for the account; it is never shared, sold or used for marketing.</p>
+    <p><strong>Connecting platforms.</strong> The server keeps Kliplab's app secrets and exchanges login codes for access tokens, which go straight to the user's PC. The server does not store access tokens, videos or captions and keeps no activity log; only server errors appear in Cloudflare's error log. Scopes used: Google/YouTube <code>youtube.upload</code> and <code>youtube.readonly</code>; TikTok <code>user.info.basic</code> (to show which account is posting), <code>video.upload</code> and <code>video.publish</code>; Meta permissions including <code>instagram_basic</code>, <code>instagram_content_publish</code>, <code>pages_show_list</code>, <code>pages_read_engagement</code> and <code>business_management</code> (to find the Instagram account linked to the user's Facebook Page and publish Reels). The app only uses the video files, titles and captions the user chooses to post. A video is only sent to TikTok after the user clicks "Post to TikTok" in the post window.</p>
+    <p><strong>Storage on the PC.</strong> Access tokens, the OBS password and an optional Claude key are stored encrypted on the user's Windows PC (DPAPI) in <code>%APPDATA%\Kliplab</code>. Posted clips are kept encrypted.</p>
+    <p><strong>Optional services.</strong> Phone notifications are sent through ntfy.sh to a topic only the user knows. If the user enters their own Anthropic (Claude) API key, Kliplab sends six still frames and the transcribed speech of each clip to Anthropic to write captions, hashtags and a hook. Without a key this does not happen.</p>
+    <p><strong>Sharing.</strong> No data is shared or sold. Videos only go to YouTube, TikTok and Instagram at the user's request. Use of data from Google APIs complies with the Google API Services User Data Policy, including the Limited Use requirements.</p>
+    <p><strong>Revoking access and deleting data.</strong> Revoke access at myaccount.google.com/permissions (Google), in the TikTok app under Settings &gt; Security &gt; Apps and services (TikTok) and on Facebook under Settings &gt; Business integrations (Instagram). To delete your Kliplab account, email <a href="mailto:freddy.fdh@gmail.com">freddy.fdh@gmail.com</a> from the account's address. To delete local data, click "Disconnect" in the app, uninstall Kliplab and delete the folder <code>%APPDATA%\Kliplab</code>. You may also file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).</p>
     </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap"><span>Clip-poster door <a href="../">Freddy den Haan</a>, Venlo</span><span><a href="voorwaarden.html">Voorwaarden</a> · <a href="./">Download</a></span></div>
+  <div class="wrap"><span>Kliplab door <a href="../">Freddy den Haan</a>, Venlo</span><span><a href="privacy.html">Privacybeleid</a> · <a href="voorwaarden.html">Voorwaarden</a> · <a href="../kliplab/">Download</a></span></div>
 </footer>
 </body>
 </html>

@@ -203,3 +203,10 @@ code{font-family:Consolas,ui-monospace,monospace;background:var(--mist);border:1
 pre{background:var(--mist);border:1px solid var(--line);border-radius:6px;padding:1rem;overflow:auto;max-width:74ch}
 .prose h2{margin-top:2.4rem}
 .prose h3{margin-top:1.6rem;margin-bottom:.4rem}
+
+/* schermafbeeldingen naast elkaar (Kliplab-pagina) */
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:2rem 2.4rem;align-items:start}
+.shots-noot{color:var(--muted);font-size:.92rem;margin-top:.5rem}
+.shot.smal img{max-width:340px}
+@media (max-width:760px){.shots{grid-template-columns:1fr}}
+@media (max-width:420px){.page-hero h1{font-size:2.1rem;overflow-wrap:break-word}}

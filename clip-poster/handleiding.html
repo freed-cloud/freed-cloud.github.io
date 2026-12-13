@@ -31,7 +31,7 @@
 <header class="page-hero">
   <div class="wrap">
     <h1>Handleiding Kliplab</h1>
-    <p class="lead">Van installeren tot je eerste clip online, voor Kliplab 1.9. Reken op ongeveer 15 minuten. Een eigen Google-, TikTok- of Meta-app is niet meer nodig.</p>
+    <p class="lead">Van installeren tot je eerste clip online, voor Kliplab 1.11. Reken op ongeveer 15 minuten. Een eigen Google-, TikTok- of Meta-app is niet meer nodig.</p>
   </div>
 </header>
 
@@ -59,10 +59,12 @@
         <h3>Loop "Aan de slag" door</h3>
         <p>Kliplab opent met <em>Aan de slag</em>. De knop van de stap die je nu moet doen valt op.</p>
         <ul>
+          <li><strong>Wat ga je posten?</strong> Drie korte vragen: waar gaat het over, waar komen je video's vandaan en wat is je doel. Kliplab laat daarna alleen de stappen zien die voor jou gelden.</li>
           <li><strong>Jullie kanaal en mappen:</strong> kanaalnaam, waar OBS opneemt en waar Kliplab de clips zet (standaard <em>Video's\Kliplab</em>).</li>
           <li><strong>OBS koppelen:</strong> Kliplab zoekt OBS, neemt de opnamemap over en stelt de verbinding voor de Live-check zelf in.</li>
           <li><strong>Onderdelen installeren:</strong> ffmpeg en de momenten-zoeker, eenmalig ongeveer 300 MB.</li>
           <li><strong>Clip-hulp met Windows laten starten:</strong> dan maakt Kliplab na elke stream vanzelf clips.</li>
+          <li><strong>Je video's klaarzetten</strong> (als je zelf video's maakt) of <strong>Lange video of podcast toevoegen</strong> (minstens 10 minuten; Kliplab knipt er korte clips uit).</li>
           <li><strong>YouTube koppelen</strong> en <strong>automatisch posten</strong> aanzetten (zie hieronder).</li>
           <li>Optioneel: <strong>Instagram en TikTok</strong> en <strong>meldingen op je telefoon</strong>.</li>
         </ul>
@@ -98,12 +100,20 @@
       <li>Geposte clips gaan vanzelf versleuteld in de kluis. Alleen Kliplab kan ze openen.</li>
     </ul>
     <h3>Meerdere kanalen</h3>
-    <p>Post je voor meer dan één kanaal? Kies bij <em>Posten</em> bovenaan het kanaal, of kies <em>+ Kanaal toevoegen...</em> en geef het een naam. Koppel daarna bij <em>Instellingen &gt; Koppelingen</em> YouTube, Instagram en TikTok voor dat kanaal en zet <em>Automatisch posten</em> aan.</p>
+    <p>Post je voor meer dan één kanaal? Kies bij <em>Posten</em> bovenaan het kanaal, of kies <em>+ Kanaal toevoegen...</em> en geef het een naam. Geef ook antwoord op de drie vragen en kies een kleur. Koppel daarna bij <em>Instellingen &gt; Koppelingen</em> YouTube, Instagram en TikTok voor dat kanaal en zet <em>Automatisch posten</em> aan.</p>
     <ul class="plain">
       <li>Elk kanaal heeft een eigen wachtrij, posttijden, logboek en map: <code>Video's\Kliplab\Kanalen\&lt;naam&gt;\Vandaag posten</code>.</li>
       <li>Je eerste kanaal (<em>Hoofdkanaal</em>) blijft precies zoals het was.</li>
       <li>Een YouTube-kanaal of Instagram-account dat al bij een ander kanaal hoort, kun je niet nog een keer koppelen. Zo komt een clip nooit op het verkeerde kanaal.</li>
       <li>Meldingen op je telefoon krijgen de naam van het kanaal ervoor.</li>
+      <li>De soort van een kanaal pas je aan met <em>wijzigen</em> naast de kanaalkeuze.</li>
+    </ul>
+    <h3>Regels per soort kanaal</h3>
+    <p>Kliplab kiest de YouTube-categorie bij het onderwerp en zet het AI-label aan als beeld of stem echt lijkt. Een video die niet aan de regels voldoet gaat niet online, maar naar <em>Overgeslagen</em> met de reden erbij. Regels die je in het tekstbestand kunt zetten (ze komen niet in de posttekst):</p>
+    <ul class="plain">
+      <li><code>Bron: ...</code> is verplicht bij nieuws.</li>
+      <li><code>DATUM:</code> of <code>TOT:</code> voor iets met een datum, zoals een evenement of vacature. Is de datum voorbij, dan wordt hij niet meer gepost.</li>
+      <li><code>RECLAME: merk</code> zet <code>#adv</code> vooraan. <code>GEEN RECLAME</code> voorkomt dat Kliplab een gewone video ten onrechte als reclame ziet.</li>
     </ul>
     <p>Eigen clips toevoegen kan ook: zet een video en een tekstbestand met precies dezelfde naam in de map <em>Vandaag posten</em> van het kanaal. Ook video's van buiten Kliplab kunnen zo mee.</p>
 <pre>3 - Clutch in de laatste ronde.mp4

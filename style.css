@@ -210,3 +210,7 @@ pre{background:var(--mist);border:1px solid var(--line);border-radius:6px;paddin
 .shot.smal img{max-width:340px}
 @media (max-width:760px){.shots{grid-template-columns:1fr}}
 @media (max-width:420px){.page-hero h1{font-size:2.1rem;overflow-wrap:break-word}}
+
+/* twee kolommen: IT-support en AI consulting */
+.levels.two{grid-template-columns:repeat(2,1fr)}
+@media (max-width:760px){.levels.two{grid-template-columns:1fr}}

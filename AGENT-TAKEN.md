@@ -13,7 +13,7 @@ Bovenste open taak eerst. Afgevinkt = klaar en in een pull request. Dit bestand 
 - [x] Privacybeleid noemde Cloudflare R2; de voorvertoningen staan sinds 21 december in Workers KV (stream-tools pull request 61).
 - [ ] Bij de volgende Kliplab-release: teksten en schermafbeeldingen opnieuw nalopen, en in het privacybeleid zetten dat keuren uitzetten de voorvertoningen van de server haalt (zit nog niet in 1.25.0).
 - [x] Homepagina: eerst waarom Freddy overstapt, het MDT-traject en zijn werkervaring, daarna de projecten. Kliplab is korter.
-- [ ] Freddy: een echt moment waarop je wist dat je de ICT in wilde, wat MDT je opleverde, en of je huidige werk erbij moet.
+- [x] Verhaal gebaseerd op wat Freddy vertelde: van ondernemingsplan via AI naar de ICT, met wat het MDT-traject opleverde. Scores en persoonlijke gegevens uit de MDT-documenten horen niet op de site of in deze repo.
 
 ## 3. Bewaker
 

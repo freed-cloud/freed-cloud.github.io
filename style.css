@@ -214,3 +214,10 @@ pre{background:var(--mist);border:1px solid var(--line);border-radius:6px;paddin
 /* twee kolommen: IT-support en AI consulting */
 .levels.two{grid-template-columns:repeat(2,1fr)}
 @media (max-width:760px){.levels.two{grid-template-columns:1fr}}
+
+/* over mij: het verhaal links, het MDT-traject rechts */
+.over{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.over h2{margin-bottom:1.2rem}
+.route .mee{margin-top:.7rem;color:var(--text)}
+.mee b{display:block;font-weight:600;color:var(--petrol)}
+@media (max-width:860px){.over{grid-template-columns:1fr}}

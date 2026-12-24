@@ -12,7 +12,8 @@ Bovenste open taak eerst. Afgevinkt = klaar en in een pull request. Dit bestand 
 - [x] Handleiding, Kliplab-pagina en schermafbeeldingen gingen over 1.23. In 1.25 bestaat het tabblad Posten niet meer. Schermafbeeldingen komen van de branch `schermafbeeldingen-pr-claude-project-thread-dcmyna` in stream-tools (de code van de release 1.25.0).
 - [x] Privacybeleid noemde Cloudflare R2; de voorvertoningen staan sinds 21 december in Workers KV (stream-tools pull request 61).
 - [ ] Bij de volgende Kliplab-release: teksten en schermafbeeldingen opnieuw nalopen, en in het privacybeleid zetten dat keuren uitzetten de voorvertoningen van de server haalt (zit nog niet in 1.25.0).
-- [ ] Freddy: kloppen je opleiding, regio en "Volgende stap" op de homepagina nog?
+- [x] Homepagina: eerst waarom Freddy overstapt, het MDT-traject en zijn werkervaring, daarna de projecten. Kliplab is korter.
+- [ ] Freddy: een echt moment waarop je wist dat je de ICT in wilde, wat MDT je opleverde, en of je huidige werk erbij moet.
 
 ## 3. Bewaker
 
@@ -22,6 +23,6 @@ Bovenste open taak eerst. Afgevinkt = klaar en in een pull request. Dit bestand 
 
 ## 4. Afwerking
 
-- [ ] Pull request 3 (3D-laptop) staat open sinds 1 december en heeft conflicten met main. Freddy: nog gewenst, of sluiten?
+- [x] Pull request 3 (3D-laptop) is op verzoek van Freddy gesloten. De branch `3d-laptop-kliplab` moet Freddy zelf verwijderen (knop Delete branch in de pull request).
 - [ ] Er is geen README.
 - [ ] `assets/img/clip-poster.png` staat op geen enkele pagina meer, maar de upload en de bewaker controleren hem nog.

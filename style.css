@@ -228,5 +228,7 @@ pre{background:var(--mist);border:1px solid var(--line);border-radius:6px;paddin
 @media (max-width:900px){.route.vier{grid-template-columns:1fr}}
 @media (max-width:860px){.over{grid-template-columns:1fr}}
 .facts.twee{grid-template-columns:1fr 1fr}
-.na{margin:2.2rem 0 0;font-weight:500;color:var(--navy)}
+.note.goed{background:var(--petrol-soft);border-color:var(--petrol);margin:2.4rem 0 0}
+.note.goed strong{color:var(--petrol-dark)}
+.note.goed p{margin:.3rem 0 0}
 @media (max-width:640px){.facts.twee{grid-template-columns:1fr}}

@@ -227,3 +227,6 @@ pre{background:var(--mist);border:1px solid var(--line);border-radius:6px;paddin
 .route.vier li:last-child::before{border-style:solid}
 @media (max-width:900px){.route.vier{grid-template-columns:1fr}}
 @media (max-width:860px){.over{grid-template-columns:1fr}}
+.facts.twee{grid-template-columns:1fr 1fr}
+.na{margin:2.2rem 0 0;font-weight:500;color:var(--navy)}
+@media (max-width:640px){.facts.twee{grid-template-columns:1fr}}

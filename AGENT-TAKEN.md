@@ -16,7 +16,8 @@ Bovenste open taak eerst. Afgevinkt = klaar en in een pull request. Dit bestand 
 - [x] Handleiding: zonder goedkeuring van TikTok gaat een video naar de TikTok-inbox, niet via het postvenster.
 - [ ] De melding in Kliplab zelf zegt nog "Vraag de gratis audit aan" (`ClipPoster.ps1`, repo stream-tools). Is die aangepast en uitgebracht, haal dan de zin over 1.25 uit de handleiding.
 - [ ] Bij de volgende Kliplab-release: teksten en schermafbeeldingen opnieuw nalopen, en in het privacybeleid zetten dat keuren uitzetten de voorvertoningen van de server haalt (zit nog niet in 1.25.0).
-- [ ] Freddy: kloppen je opleiding, regio en "Volgende stap" op de homepagina nog?
+- [x] Homepagina: eerst waarom Freddy overstapt, het MDT-traject en zijn werkervaring, daarna de projecten. Kliplab is korter.
+- [x] Verhaal gebaseerd op wat Freddy vertelde: de keuze voor de ICT staat voorop, het ondernemingsplan is alleen de aanleiding. Scores en persoonlijke gegevens uit de MDT-documenten horen niet op de site of in deze repo.
 
 ## 3. Bewaker
 
@@ -27,7 +28,7 @@ Bovenste open taak eerst. Afgevinkt = klaar en in een pull request. Dit bestand 
 
 ## 4. Afwerking
 
-- [ ] Pull request 3 (3D-laptop) staat open sinds 1 december en heeft conflicten met main. Freddy: nog gewenst, of sluiten?
+- [x] Pull request 3 (3D-laptop) is op verzoek van Freddy gesloten. De branch `3d-laptop-kliplab` moet Freddy zelf verwijderen (knop Delete branch in de pull request).
 - [ ] Er is geen README.
 - [ ] `assets/img/clip-poster.png` staat op geen enkele pagina meer, maar de upload en de bewaker controleren hem nog.
 

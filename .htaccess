@@ -5,6 +5,9 @@
 Options -Indexes
 ServerSignature Off
 
+# Eigen pagina als een adres niet bestaat
+ErrorDocument 404 /404.html
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   # www.freddydenhaan.com -> freddydenhaan.com (een adres, beter voor Google)
@@ -27,6 +30,10 @@ ServerSignature Off
   # Alleen eigen scripts, stijlen, lettertypes en afbeeldingen
   Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
   Header unset X-Powered-By
+  # Pagina's en stijl elke keer even navragen, zodat bezoekers na een update niet de oude opmaak bij een nieuwe pagina zien
+  <FilesMatch "\.(html|css|js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
 </IfModule>
 
 # Teksten en pagina's als UTF-8

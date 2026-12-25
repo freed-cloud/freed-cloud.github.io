@@ -40,7 +40,7 @@ jobs:
       - name: Controleren of de site werkt
         run: |
           sleep 5
-          for u in https://freddydenhaan.com/ https://freddydenhaan.com/clip-poster/ https://freddydenhaan.com/clip-poster/handleiding.html https://freddydenhaan.com/assets/img/clip-poster.png; do
+          for u in https://freddydenhaan.com/ https://freddydenhaan.com/kliplab/ https://freddydenhaan.com/clip-poster/ https://freddydenhaan.com/clip-poster/handleiding.html https://freddydenhaan.com/clip-poster/terug/instagram.html https://freddydenhaan.com/style.css; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "$u"); echo "$code  $u"
             [ "$code" = "200" ] || exit 1
           done

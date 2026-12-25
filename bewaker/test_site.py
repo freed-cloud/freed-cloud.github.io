@@ -13,6 +13,8 @@ from pathlib import Path
 
 LEEG = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 EIGEN = 'https://freddydenhaan.com/'
+# Hier linkt het programma Kliplab zelf naartoe (ClipPoster.ps1). Verdwijnt zo'n plek, dan komt de gebruiker verkeerd uit.
+VAST = {'clip-poster/handleiding.html': ['tiktok', 'instagram']}
 
 
 def maat(pad):
@@ -101,6 +103,10 @@ def controleer(wortel):
                 echt = maat(doel)
                 if echt and echt != (int(a['width']), int(a['height'])):
                     fouten.append(f'{naam}, regel {regel}: {src} is {echt[0]}x{echt[1]}, maar de pagina zegt {a["width"]}x{a["height"]}')
+    for naam, ankers in VAST.items():
+        pagina = paginas.get(wortel / naam)
+        if pagina:
+            fouten += [f'{naam}: anker #{i} ontbreekt, maar Kliplab linkt ernaar' for i in ankers if i not in pagina.ids]
     kaart = wortel / 'sitemap.xml'
     if kaart.is_file():
         for url in re.findall(r'<loc>([^<]+)</loc>', kaart.read_text(encoding='utf-8')):

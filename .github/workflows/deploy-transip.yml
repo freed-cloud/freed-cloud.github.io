@@ -23,6 +23,8 @@ jobs:
       - name: Controle - geen privébestanden
         run: |
           if git ls-files | grep -Ei '(\.env|secret|token|\.key)$'; then echo "Privébestand gevonden, niet uploaden."; exit 1; fi
+      - name: Controle - pagina's, links en afbeeldingen
+        run: python3 bewaker/test_site.py
       - name: lftp installeren
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
       - name: Uploaden naar /www
@@ -33,12 +35,12 @@ jobs:
           mkdir -p ~/.ssh && ssh-keyscan -H fredeh.ssh.transip.me >> ~/.ssh/known_hosts 2>/dev/null
           lftp -c "set sftp:connect-program 'ssh -a -x -o StrictHostKeyChecking=yes'; set net:max-retries 2; set net:timeout 30; \
             open --env-password -u freddydenhaancom sftp://fredeh.ssh.transip.me; \
-            rm -r -f www/.git www/.github; rm -f www/README.md www/.gitignore; rm -r -f www/bewaker; \
-            mirror --reverse --delete --verbose -x '^\.git/' -x '^\.github/' -x '^\.gitignore$' -x '^README\.md$' -x '^bewaker/' ./ www"
+            rm -r -f www/.git www/.github; rm -f www/README.md www/AGENT-TAKEN.md www/.gitignore; rm -r -f www/bewaker; \
+            mirror --reverse --delete --verbose -x '^\.git/' -x '^\.github/' -x '^\.gitignore$' -x '^README\.md$' -x '^AGENT-TAKEN\.md$' -x '^bewaker/' ./ www"
       - name: Controleren of de site werkt
         run: |
           sleep 5
-          for u in https://freddydenhaan.com/ https://freddydenhaan.com/clip-poster/ https://freddydenhaan.com/clip-poster/handleiding.html https://freddydenhaan.com/assets/img/clip-poster.png; do
+          for u in https://freddydenhaan.com/ https://freddydenhaan.com/kliplab/ https://freddydenhaan.com/clip-poster/ https://freddydenhaan.com/clip-poster/handleiding.html https://freddydenhaan.com/clip-poster/terug/instagram.html https://freddydenhaan.com/style.css; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "$u"); echo "$code  $u"
             [ "$code" = "200" ] || exit 1
           done

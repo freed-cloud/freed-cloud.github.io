@@ -1,6 +1,7 @@
 name: Bewaker freddydenhaan.com
 
-# Controleert dag en nacht (elke 15 minuten) of freddydenhaan.com veilig en onveranderd is.
+# Controleert dag en nacht of freddydenhaan.com veilig en onveranderd is.
+# Het schema vraagt elke 15 minuten, maar GitHub slaat veel beurten over: in de praktijk is het elke 4 tot 8 uur.
 # Bij een probleem komt er een issue op GitHub (daarvan krijgt Freddy een mail).
 # Is alles weer goed, dan wordt het issue vanzelf gesloten.
 on:
@@ -27,7 +28,7 @@ concurrency:
 jobs:
   controle:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
         with:

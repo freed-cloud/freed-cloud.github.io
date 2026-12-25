@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Bewaker van freddydenhaan.com: controleert of de site veilig en onveranderd is.
-# Draait elke 15 minuten via GitHub Actions (.github/workflows/bewaker.yml).
+# Draait dag en nacht via GitHub Actions (.github/workflows/bewaker.yml).
 # Uitvoer: rapport.md. Exitcode 0 = alles goed, 1 = er is een probleem.
 set -u
 SITE="https://freddydenhaan.com"
@@ -13,12 +13,57 @@ fout()  { echo "- **PROBLEEM:** $1" >> "$RAPPORT"; echo "FOUT  $1"; fouten=$((fo
 let_op(){ echo "- Let op: $1" >> "$RAPPORT"; echo "LET OP $1"; waarschuwingen=$((waarschuwingen+1)); }
 code()  { curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$1"; }
 
+domein() {
+  echo "## Domeinnaam" >> "$RAPPORT"
+  exp=$(curl -s --max-time 20 "https://rdap.verisign.com/com/v1/domain/$HOST" | grep -oE '"eventAction":"expiration","eventDate":"[^"]+"' | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}')
+  if [ -n "$exp" ]; then
+    d=$(( ( $(date -d "$exp" +%s) - $(date +%s) ) / 86400 ))
+    if [ "$d" -lt 30 ]; then fout "domeinnaam verloopt over $d dagen ($exp)"; else ok "domeinnaam geregistreerd tot $exp ($d dagen)"; fi
+  else let_op "vervaldatum domeinnaam niet op te halen"; fi
+}
+afsluiten() {
+  { echo; echo "**Samenvatting:** $fouten problemen, $waarschuwingen aandachtspunten. Gecontroleerd op $(TZ=Europe/Amsterdam date '+%d-%m-%Y %H:%M')."; } >> "$RAPPORT"
+  echo "Problemen: $fouten, aandachtspunten: $waarschuwingen"
+  [ "$fouten" -eq 0 ]
+}
+
 [ "${PROEF_ALARM:-}" = "true" ] && { echo "## Proef" >> "$RAPPORT"; fout "PROEF: dit is een testmelding van de bewaker (er is niets aan de hand)"; }
 echo "## Bereikbaarheid" >> "$RAPPORT"
-for p in / /kliplab/ /clip-poster/ /clip-poster/handleiding.html /clip-poster/privacy.html /style.css /app.js /assets/img/clip-poster.png; do
+# Een korte storing is nog geen probleem: drie keer proberen, met een halve minuut ertussen.
+# Lukt het dan nog niet, dan een duidelijke melding in plaats van een lijst met tientallen gevolgen.
+for poging in 1 2 3; do
+  c=$(code "$SITE/")
+  [ "$c" != "000" ] && break
+  [ "$poging" -lt 3 ] && sleep "${WACHT:-30}"
+done
+if [ "$c" = "000" ]; then
+  fout "de site is niet bereikbaar (3 keer geprobeerd); de andere controles zijn overgeslagen"
+  domein
+  afsluiten
+  exit $?
+fi
+for p in / /kliplab/ /clip-poster/ /clip-poster/handleiding.html /clip-poster/privacy.html /clip-poster/voorwaarden.html /clip-poster/terug/instagram.html /clip-poster/terug/terug.js /style.css /app.js; do
   c=$(code "$SITE$p")
   if [ "$c" = "200" ]; then ok "$p werkt ($c)"; else fout "$p geeft $c in plaats van 200"; fi
 done
+
+c=$(code "$SITE/bestaat-niet-$(date +%s)")
+if [ "$c" = "404" ]; then ok "een adres dat niet bestaat geeft 404"; else fout "een adres dat niet bestaat geeft $c in plaats van 404"; fi
+
+# De downloadknop wijst naar de nieuwste release op GitHub. Staat daar geen Kliplab-Setup.exe in, dan is de knop dood.
+echo "## Download van Kliplab" >> "$RAPPORT"
+url=$(grep -oE 'https://github\.com/[^"]*/Kliplab-Setup\.exe' kliplab/index.html | head -1)
+if [ -z "$url" ]; then fout "geen downloadknop gevonden op de Kliplab-pagina"
+else
+  # -L volgt de doorverwijzing, -r haalt alleen het begin op: de download telt dan niet onnodig mee in data.
+  r=$(curl -sL -r 0-1 -o download.tmp -w '%{http_code}' --max-time 30 "$url")
+  begin=$(head -c 2 download.tmp 2>/dev/null); rm -f download.tmp
+  case "$r" in
+    200|206) if [ "$begin" = "MZ" ]; then ok "de downloadknop geeft een Windows-programma"; else fout "de downloadknop geeft geen Windows-programma"; fi;;
+    404) fout "de downloadknop is dood: Kliplab-Setup.exe zit niet in de nieuwste release op GitHub";;
+    *) let_op "de download van Kliplab was niet te controleren (GitHub gaf $r)";;
+  esac
+fi
 
 echo "## Versleuteling (https)" >> "$RAPPORT"
 eind=$(echo | timeout 20 openssl s_client -connect "$HOST:443" -servername "$HOST" 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2)
@@ -45,7 +90,7 @@ done
 if echo "$H" | grep -qiE '^(server: .*[0-9]|x-powered-by)'; then let_op "server verraadt softwareversie: $(echo "$H" | grep -iE '^(server|x-powered-by):' | head -2 | tr '\n' ' ')"; else ok "geen softwareversie zichtbaar"; fi
 
 echo "## Geheime en verborgen bestanden" >> "$RAPPORT"
-for p in /.git/HEAD /.git/config /.htaccess /.env /.github/workflows/deploy-transip.yml /bewaker/controle.sh /README.md /index.php /phpinfo.php /wp-login.php; do
+for p in /.git/HEAD /.git/config /.htaccess /.env /.github/workflows/deploy-transip.yml /bewaker/controle.sh /README.md /AGENT-TAKEN.md /index.php /phpinfo.php /wp-login.php; do
   c=$(code "$SITE$p")
   if [ "$c" = "200" ]; then fout "$p is openbaar te lezen"; else ok "$p niet bereikbaar ($c)"; fi
 done
@@ -54,34 +99,25 @@ if curl -s --max-time 20 "$SITE/assets/" | grep -qi 'index of'; then fout "mappe
 echo "## Inhoud onveranderd (tegen hacken/defacement)" >> "$RAPPORT"
 leeftijd=$(( $(date +%s) - $(git log -1 --format=%ct) ))
 if [ "$leeftijd" -lt 1200 ]; then let_op "laatste wijziging is net gepusht; vergelijken met GitHub wordt overgeslagen tot de upload klaar is"; fi
-for f in index.html clip-poster/index.html clip-poster/handleiding.html clip-poster/privacy.html clip-poster/voorwaarden.html style.css app.js .htaccess; do
-  [ "$f" = ".htaccess" ] && continue
+for f in index.html 404.html kliplab/index.html clip-poster/index.html clip-poster/handleiding.html clip-poster/privacy.html clip-poster/voorwaarden.html clip-poster/terug/instagram.html clip-poster/terug/terug.js style.css app.js; do
   [ "$leeftijd" -lt 1200 ] && continue
   verwacht=$(sha256sum "$f" | cut -c1-64)
   echt=$(curl -s --max-time 20 "$SITE/$f" | sha256sum | cut -c1-64)
   if [ "$verwacht" = "$echt" ]; then ok "$f is precies gelijk aan GitHub"; else fout "$f op de site wijkt af van GitHub (aangepast of nog niet bijgewerkt)"; fi
 done
-for f in index.html clip-poster/index.html clip-poster/handleiding.html clip-poster/privacy.html clip-poster/voorwaarden.html; do
+for f in index.html 404.html kliplab/index.html clip-poster/index.html clip-poster/handleiding.html clip-poster/privacy.html clip-poster/voorwaarden.html clip-poster/terug/instagram.html; do
   vreemd=$(curl -s --max-time 20 "$SITE/$f" | grep -oiE '<(script|iframe)[^>]*src="https?://[^"]*' | head -3)
   if [ -n "$vreemd" ]; then fout "$f laadt een script of frame van buiten: $vreemd"; else ok "$f laadt geen scripts van buiten"; fi
 done
 if [ -n "${LFTP_PASSWORD:-}" ] && command -v lftp >/dev/null; then
   lftp -c "set sftp:connect-program 'ssh -a -x -o StrictHostKeyChecking=accept-new'; set net:max-retries 2; set net:timeout 30; open --env-password -u freddydenhaancom sftp://fredeh.ssh.transip.me; find www" 2>/dev/null \
     | sed -n 's#^www/##p' | grep -v '/$' | grep -v '^$' | sort > op-server.txt
-  git ls-files | grep -vE '^(\.git|\.github/|README\.md$|bewaker/)' | sort > in-github.txt
+  git ls-files | grep -vE '^(\.git|\.github/|README\.md$|AGENT-TAKEN\.md$|bewaker/)' | sort > in-github.txt
   if [ -s op-server.txt ]; then
     extra=$(comm -23 op-server.txt in-github.txt | grep -v '^\.well-known/' | head -10)
     if [ -n "$extra" ]; then fout "onbekende bestanden op de server: $(echo $extra)"; else ok "geen onbekende bestanden op de server ($(wc -l < op-server.txt) bestanden)"; fi
   else let_op "bestandslijst van de server kon niet worden opgehaald"; fi
 fi
 
-echo "## Domeinnaam" >> "$RAPPORT"
-exp=$(curl -s --max-time 20 "https://rdap.verisign.com/com/v1/domain/$HOST" | grep -oE '"eventAction":"expiration","eventDate":"[^"]+"' | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}')
-if [ -n "$exp" ]; then
-  d=$(( ( $(date -d "$exp" +%s) - $(date +%s) ) / 86400 ))
-  if [ "$d" -lt 30 ]; then fout "domeinnaam verloopt over $d dagen ($exp)"; else ok "domeinnaam geregistreerd tot $exp ($d dagen)"; fi
-else let_op "vervaldatum domeinnaam niet op te halen"; fi
-
-{ echo; echo "**Samenvatting:** $fouten problemen, $waarschuwingen aandachtspunten. Gecontroleerd op $(TZ=Europe/Amsterdam date '+%d-%m-%Y %H:%M')."; } >> "$RAPPORT"
-echo "Problemen: $fouten, aandachtspunten: $waarschuwingen"
-[ "$fouten" -eq 0 ]
+domein
+afsluiten

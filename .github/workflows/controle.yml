@@ -1,0 +1,19 @@
+name: Controle van de site
+
+# Bij elke pull request: kloppen de pagina's, links en afbeeldingen? Zie bewaker/test_site.py.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Pagina's, links en afbeeldingen
+        run: python3 bewaker/test_site.py
+      - name: Bewaker-script zonder typefouten
+        run: bash -n bewaker/controle.sh

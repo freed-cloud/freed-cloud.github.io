@@ -38,3 +38,11 @@ Los onder elkaar gezet, zodat pull request 16 en 17 zonder conflict samen kunnen
 - [x] README toegevoegd, en `assets/img/clip-poster.png` weggehaald, ook uit de controles (de laatste twee regels van punt 4).
 - [x] Eigen pagina voor adressen die niet bestaan (`404.html`).
 - [x] Na een update kon een bezoeker de oude opmaak bij een nieuwe pagina zien. Pagina's en stijl worden nu elke keer nagevraagd.
+
+## 6. Gedaan op 27 december
+
+- [x] Kliplab 1.26.0 is uit: Kliplab-pagina, handleiding, privacybeleid (versie 10) en alle schermafbeeldingen bijgewerkt. De beelden komen van de branch `schermafbeeldingen-pr-claude-verbeter-20261226-17` in stream-tools (dezelfde code als de release).
+- [x] Uit punt 2: de zin over de audit is aangepast, en in het privacybeleid staat dat keuren uitzetten de voorvertoningen van de server haalt.
+- [x] Bewaker meldde sinds 25 december drie keer dat de site onbereikbaar was, terwijl hij het bij de volgende controle weer deed (en op 27 december om 15:15 gewoon vanaf de pc). Hij probeert het nu 8 minuten in plaats van 1, en zegt waarom het niet lukt.
+- [ ] Homepagina: het beeld van Kliplab is nog van 1.25 (`assets/img/kliplab-1.25/overzicht.jpg`). Pull request 17 haalt dat blok weg, dus eerst die afwachten. Daarna ook `og:image` omzetten en de map `kliplab-1.25` weghalen.
+- [ ] Bij Kliplab 1.27 (stream-tools pull request 81): tekstvak bij het keuren in de handleiding en het privacybeleid zetten.

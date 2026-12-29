@@ -46,3 +46,9 @@ Los onder elkaar gezet, zodat pull request 16 en 17 zonder conflict samen kunnen
 - [x] Bewaker meldde sinds 25 december drie keer dat de site onbereikbaar was, terwijl hij het bij de volgende controle weer deed (en op 27 december om 15:15 gewoon vanaf de pc). Hij probeert het nu 8 minuten in plaats van 1, en zegt waarom het niet lukt.
 - [ ] Homepagina: het beeld van Kliplab is nog van 1.25 (`assets/img/kliplab-1.25/overzicht.jpg`). Pull request 17 haalt dat blok weg, dus eerst die afwachten. Daarna ook `og:image` omzetten en de map `kliplab-1.25` weghalen.
 - [ ] Bij Kliplab 1.27 (stream-tools pull request 81): tekstvak bij het keuren in de handleiding en het privacybeleid zetten.
+
+## 7. Gedaan op 29 december
+
+- [x] Kliplab 1.30.0 is uit: Kliplab-pagina, handleiding, privacybeleid (versie 11) en alle schermafbeeldingen bijgewerkt. De beelden zijn gemaakt met precies de code van de release. Dit vervangt ook het laatste punt van 6 (tekstvak bij het keuren).
+- [x] Privacybeleid klopte niet meer sinds 1.28: Kliplab leest het aantal volgers op Instagram en soms de lijst van je laatste posts. Dat staat er nu in, net als het verhaal op Instagram en wat er via ntfy.sh gaat.
+- [ ] Main van stream-tools staat op 1.35.1, maar die is nog niet uitgebracht. Bij die release nalopen: vanzelf bijwerken, geen leeg webcamvak, namenlijst en ondertitels.

@@ -29,15 +29,25 @@ afsluiten() {
 
 [ "${PROEF_ALARM:-}" = "true" ] && { echo "## Proef" >> "$RAPPORT"; fout "PROEF: dit is een testmelding van de bewaker (er is niets aan de hand)"; }
 echo "## Bereikbaarheid" >> "$RAPPORT"
-# Een korte storing is nog geen probleem: drie keer proberen, met een halve minuut ertussen.
+# Een korte storing is nog geen probleem: vijf keer proberen, met steeds meer tijd ertussen (samen ongeveer 8 minuten).
 # Lukt het dan nog niet, dan een duidelijke melding in plaats van een lijst met tientallen gevolgen.
-for poging in 1 2 3; do
-  c=$(code "$SITE/")
+poging=1
+for wacht in 30 60 120 240 0; do
+  c=$(code "$SITE/"); reden=$?
   [ "$c" != "000" ] && break
-  [ "$poging" -lt 3 ] && sleep "${WACHT:-30}"
+  echo "poging $poging: geen antwoord (curl-fout $reden)"
+  poging=$((poging+1))
+  sleep "${WACHT:-$wacht}"
 done
 if [ "$c" = "000" ]; then
-  fout "de site is niet bereikbaar (3 keer geprobeerd); de andere controles zijn overgeslagen"
+  case "$reden" in
+    6)  waarom="de domeinnaam wordt niet gevonden";;
+    7)  waarom="de server weigert de verbinding";;
+    28) waarom="de server antwoordt niet op tijd";;
+    35|60) waarom="de beveiligde verbinding (https) lukt niet";;
+    *)  waarom="curl-fout $reden";;
+  esac
+  fout "de site is niet bereikbaar vanaf GitHub: $waarom (5 keer geprobeerd). Doet https://$HOST het op je telefoon wel, dan ligt het aan de verbinding tussen GitHub en TransIP en hoef je niets te doen. De andere controles zijn overgeslagen"
   domein
   afsluiten
   exit $?

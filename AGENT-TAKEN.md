@@ -38,3 +38,24 @@ Los onder elkaar gezet, zodat pull request 16 en 17 zonder conflict samen kunnen
 - [x] README toegevoegd, en `assets/img/clip-poster.png` weggehaald, ook uit de controles (de laatste twee regels van punt 4).
 - [x] Eigen pagina voor adressen die niet bestaan (`404.html`).
 - [x] Na een update kon een bezoeker de oude opmaak bij een nieuwe pagina zien. Pagina's en stijl worden nu elke keer nagevraagd.
+
+## 6. Gedaan op 27 december
+
+- [x] Kliplab 1.26.0 is uit: Kliplab-pagina, handleiding, privacybeleid (versie 10) en alle schermafbeeldingen bijgewerkt. De beelden komen van de branch `schermafbeeldingen-pr-claude-verbeter-20261226-17` in stream-tools (dezelfde code als de release).
+- [x] Uit punt 2: de zin over de audit is aangepast, en in het privacybeleid staat dat keuren uitzetten de voorvertoningen van de server haalt.
+- [x] Bewaker meldde sinds 25 december drie keer dat de site onbereikbaar was, terwijl hij het bij de volgende controle weer deed (en op 27 december om 15:15 gewoon vanaf de pc). Hij probeert het nu 8 minuten in plaats van 1, en zegt waarom het niet lukt.
+- [ ] Homepagina: het beeld van Kliplab is nog van 1.25 (`assets/img/kliplab-1.25/overzicht.jpg`). Pull request 17 haalt dat blok weg, dus eerst die afwachten. Daarna ook `og:image` omzetten en de map `kliplab-1.25` weghalen.
+- [ ] Bij Kliplab 1.27 (stream-tools pull request 81): tekstvak bij het keuren in de handleiding en het privacybeleid zetten.
+
+## 7. Gedaan op 29 december
+
+- [x] Kliplab 1.30.0 is uit: Kliplab-pagina, handleiding, privacybeleid (versie 11) en alle schermafbeeldingen bijgewerkt. De beelden zijn gemaakt met precies de code van de release. Dit vervangt ook het laatste punt van 6 (tekstvak bij het keuren).
+- [x] Privacybeleid klopte niet meer sinds 1.28: Kliplab leest het aantal volgers op Instagram en soms de lijst van je laatste posts. Dat staat er nu in, net als het verhaal op Instagram en wat er via ntfy.sh gaat.
+- [x] Main van stream-tools staat op 1.35.1, maar die is nog niet uitgebracht. Bij die release nalopen: vanzelf bijwerken, geen leeg webcamvak, namenlijst en ondertitels. Gedaan op 30 december, zie 8.
+
+## 8. Gedaan op 30 december
+
+- [x] Kliplab 1.35.2 is uit: Kliplab-pagina, handleiding en 12 schermafbeeldingen bijgewerkt (beelden gemaakt met precies de code van de release). Het spraakmodel is 3 GB, niet 1,6 GB.
+- [x] Privacybeleid (versie 12): de toestemming `yt-analytics.readonly` ontbrak, terwijl Kliplab die al langer vraagt. Wat 1.38.0 verandert (chat, wie er kijkt, Reels voor TikTok, limieten op de server) staat er vast in, met "vanaf Kliplab 1.38" erbij.
+- [ ] Als Kliplab 1.38.0 uit is: Kliplab-pagina, handleiding en schermafbeeldingen bijwerken (de beelden zijn nu van 1.35.2). "Vanaf Kliplab 1.38" mag dan uit het privacybeleid.
+- [ ] Freddy: staat `yt-analytics.readonly` ook in de aanvraag voor de verificatie bij Google? Dat is niet vanuit de code te zien.

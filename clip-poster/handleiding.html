@@ -31,7 +31,7 @@
 <header class="page-hero">
   <div class="wrap">
     <h1>Handleiding Kliplab</h1>
-    <p class="lead">Van installeren tot je eerste clip online, voor Kliplab 1.25. Reken op ongeveer 15 minuten. Een eigen Google-, TikTok- of Meta-app is niet meer nodig.</p>
+    <p class="lead">Van installeren tot je eerste clip online, voor Kliplab 1.35. Reken op ongeveer 15 minuten. Een eigen Google-, TikTok- of Meta-app is niet meer nodig.</p>
   </div>
 </header>
 
@@ -62,7 +62,7 @@
           <li><strong>Wat ga je posten?</strong> Drie korte vragen: waar gaat het over, waar komen je video's vandaan en wat is je doel. Kliplab laat daarna alleen de stappen zien die voor jou gelden.</li>
           <li><strong>Jullie kanaal en mappen:</strong> kanaalnaam, waar OBS opneemt en waar Kliplab de clips zet (standaard <em>Video's\Kliplab</em>).</li>
           <li><strong>OBS koppelen:</strong> Kliplab zoekt OBS, neemt de opnamemap over en stelt de verbinding voor de Live-check zelf in.</li>
-          <li><strong>Onderdelen installeren:</strong> ffmpeg en de momenten-zoeker, eenmalig ongeveer 300 MB. Bij de eerste clip met ondertitels haalt Kliplab nog een spraakmodel op (ongeveer 1,6 GB).</li>
+          <li><strong>Onderdelen installeren:</strong> ffmpeg en de momenten-zoeker, eenmalig ongeveer 300 MB. Bij de eerste clip met ondertitels haalt Kliplab nog een spraakmodel op (ongeveer 3 GB).</li>
           <li><strong>Clip-hulp met Windows laten starten:</strong> dan maakt Kliplab na elke stream vanzelf clips.</li>
           <li><strong>Je video's klaarzetten</strong> (als je zelf video's maakt) of <strong>Lange video of podcast toevoegen</strong> (minstens 10 minuten; Kliplab knipt er korte clips uit).</li>
           <li><strong>YouTube koppelen</strong> en <strong>automatisch posten</strong> aanzetten (zie hieronder).</li>
@@ -85,19 +85,28 @@
     </ol>
     <p>Klaar. Bij de eerste upload onthoudt Kliplab je kanaal. Gaat een upload later per ongeluk naar een ander kanaal, dan stopt Kliplab met posten.</p>
     <h3 id="youtube-prive">Staat je video op privé?</h3>
-    <p>Komt een upload op privé te staan terwijl jij openbaar koos, dan zet Kliplab posten op pauze en krijg je een melding. In Kliplab 1.25 staat daarbij dat je een audit bij Google moet aanvragen. Dat hoeft niet meer: <a href="https://developers.google.com/youtube/data/revision_history" rel="noopener noreferrer">YouTube heeft die regel op 2 november 2026 geschrapt</a>.</p>
+    <p>Komt een upload op privé te staan terwijl jij openbaar koos, dan zet Kliplab posten op pauze en krijg je een melding. Een audit bij Google aanvragen, zoals Kliplab tot en met 1.25 zei, hoeft niet meer: <a href="https://developers.google.com/youtube/data/revision_history" rel="noopener noreferrer">YouTube heeft die regel op 2 november 2026 geschrapt</a>.</p>
     <ul class="plain">
       <li>Open de video in YouTube Studio, kijk of er een reden bij staat en zet hem zelf op <em>Openbaar</em>.</li>
       <li>Daarna weer verder posten: klik op het tabblad <em>Clips</em> op <em>Automatisch: op pauze</em>, kies <em>Uitzetten</em> en daarna <em>Aanzetten</em>.</li>
     </ul>
 
     <h2>Instagram en TikTok</h2>
-    <p>Ook hier is koppelen alleen inloggen: kies <em>Instellingen &gt; Koppelingen &gt; Instagram en TikTok koppelen</em>. Meta en TikTok beoordelen Kliplab op dit moment. Tot ze dat hebben goedgekeurd, kunnen nog niet alle accounts koppelen.</p>
+    <p>Ook hier is koppelen alleen inloggen: kies <em>Instellingen &gt; Koppelingen &gt; Instagram en TikTok koppelen</em>. TikTok heeft Kliplab goedgekeurd voor het sturen naar je TikTok-inbox. Meta beoordeelt Kliplab nog; tot dan kunnen niet alle Instagram-accounts koppelen.</p>
+    <p><strong>Had je ze al gekoppeld voor 1.30?</strong> Koppel TikTok en Instagram dan één keer opnieuw. Bij Instagram ontbrak de toestemming voor de weergaven van je Reels; zonder die cijfers werkt <em>Eerst testen op Instagram</em> niet.</p>
     <ul class="plain">
       <li id="instagram"><strong>Instagram:</strong> je hebt een professioneel Instagram-account nodig (Creator of Bedrijf) dat aan een Facebook-pagina hangt. Reels kunnen mee met automatisch posten.</li>
-      <li id="tiktok"><strong>TikTok:</strong> tot TikTok Kliplab helemaal heeft goedgekeurd, stuurt Kliplab de video naar je TikTok-inbox. Open daarna TikTok op je telefoon, tik op de melding, plak de tekst, kies wie de video mag zien en post. Er kunnen 5 video's tegelijk wachten.</li>
-      <li><strong>TikTok na die goedkeuring:</strong> dan zie je bij elke post in Kliplab eerst een venster met een voorbeeld, de titel, wie de video mag zien en een vinkje voor reclame. Pas als je op <em>Posten naar TikTok</em> klikt, gaat de video naar TikTok. Volledig automatisch posten staat TikTok niet toe.</li>
+      <li id="tiktok"><strong>TikTok:</strong> op <em>Overzicht</em> staat bij <em>Beste clip voor TikTok</em> de clip die het op Instagram of YouTube het best doet en nog niet op TikTok staat. Klik op <em>Naar TikTok</em> (of op <em>Overslaan</em>) en de video gaat naar je TikTok-inbox. Open daarna TikTok op je telefoon, tik op de melding, plak de tekst, kies wie de video mag zien en post. Kliplab vinkt hem daarna zelf af. TikTok staat 5 video's per 24 uur toe die nog niet afgemaakt zijn.</li>
+      <li><strong>Rechtstreeks posten naar TikTok</strong> kan pas na een tweede goedkeuring van TikTok. Dan zie je bij elke post in Kliplab eerst een venster met een voorbeeld, de titel, wie de video mag zien en een vinkje voor reclame. Pas als je op <em>Posten naar TikTok</em> klikt, gaat de video naar TikTok. Volledig automatisch posten staat TikTok niet toe.</li>
       <li><strong>Zonder TikTok-koppeling</strong> zet Kliplab de video en de tekst voor je klaar: de tekst staat op je klembord en de video is geselecteerd in Verkenner. Sleep hem naar TikTok en plak de tekst.</li>
+    </ul>
+
+    <h3>Verhaal op Instagram als je gaat streamen</h3>
+    <p>Zet dit aan bij <em>Instellingen &gt; Koppelingen &gt; Verhaal op Instagram</em> en vul in hoe laat je meestal start.</p>
+    <ul class="plain">
+      <li><strong>Een uur vooraf</strong> zet Kliplab zelf een verhaal op Instagram, zonder link: een app mag daar geen linksticker plaatsen. Lukt dat niet, dan gaat het plaatje naar je telefoon.</li>
+      <li><strong>Ga je live op Twitch,</strong> dan krijg je een tweede verhaal als plaatje op je telefoon. Deel het zelf en plak de linksticker erop. Daarvoor moeten <em>Meldingen op je telefoon</em> aan staan.</li>
+      <li><strong>De foto:</strong> een eigen foto uit de map <em>Kliplab verhaal &gt; Eigen foto's</em> bij je Afbeeldingen, afgewisseld met een beeld uit de sterkste clip van je laatste stream.</li>
     </ul>
 
     <h2>Clips en posten</h2>
@@ -105,6 +114,7 @@
       <li><strong>Eén tabblad:</strong> op <em>Clips</em> staat je wachtrij, met per clip de game, titel en score. Dubbelklik op een clip om hem af te spelen. Per game gaat de nieuwste stream eerst.</li>
       <li><strong>Eén clip:</strong> kies hem in de lijst. Met <em>Posten</em> zet je hem nu op alle socials of op één platform. Met <em>Aanpassen</em> kies je Pro-bewerking, opnieuw maken of een andere game.</li>
       <li><strong>Automatisch posten:</strong> Kliplab zet op vaste tijden de volgende clip online, ook als het venster dicht is. Meteen de volgende posten kan met <em>Hele wachtrij &gt; Volgende clip nu posten</em>.</li>
+      <li id="eerst-testen"><strong>Eerst testen op Instagram:</strong> post je automatisch naar Instagram en zijn er minstens 5 Reels gemeten, dan gaan nieuwe clips uit streams en lange video's eerst alleen daarheen. Na 3 dagen vergelijkt Kliplab de weergaven met je laatste 20 Reels. Het beste derde deel gaat ook naar YouTube, de rest niet vanzelf. De eerste dagen komt er dus minder op YouTube. Zijn er na 7 dagen nog geen cijfers, dan gaat de clip gewoon door. Uitzetten: knop <em>Automatisch</em> op het tabblad <em>Clips</em>.</li>
       <li><strong>Staat een clip niet in de wachtrij?</strong> Kies boven de lijst <em>Overgeslagen</em>, of klik op <em>Hele wachtrij &gt; Controle van de wachtrij</em>. Een clip met het label Zwak gaat niet vanzelf online; die post je zelf als je wilt.</li>
       <li><strong>De bestanden zelf:</strong> bij <em>Hele wachtrij &gt; Alle clipbestanden</em> kies je <em>Klaarzetten om te posten</em> of <em>Naar prullenbak</em>.</li>
       <li>Geposte clips gaan vanzelf versleuteld in de kluis. Alleen Kliplab kan ze openen.</li>
@@ -113,8 +123,20 @@
     <p>Op het tabblad <em>Viraal</em> kies je bij <em>Clip-recept</em> hoe je clips eruitzien. Wat je verandert wordt meteen bewaard en geldt voor nieuwe clips.</p>
     <ul class="plain">
       <li><strong>Clipstijl:</strong> Reactie, Chaos, Filmisch of Klassiek. Kies je <em>Automatisch</em>, dan neemt Kliplab per game de passende stijl en leert het welke het best werkt.</li>
+      <li><strong>Opmaak:</strong> webcam boven en spel onder, het hele streambeeld, of de webcam groot. Kliplab kiest wat bij het moment past en wisselt af. Een andere opmaak krijg je met <em>Clips &gt; Aanpassen &gt; Opnieuw maken</em>.</li>
+      <li><strong>Langste clip:</strong> 35, 45 of 60 seconden (standaard 60). Een clip wordt alleen zo lang als het gesprek rond het moment doorloopt.</li>
+      <li><strong>Namen in ondertitels:</strong> typ bij <em>Instellingen</em> de namen van medespelers en kijkers, met een komma ertussen. Verstaat Kliplab er een steeds verkeerd, zet er dan "fout = goed" bij, zoals "Tarek = Tadek".</li>
       <li><strong>Dode stukken eruit:</strong> een lange stilte waarin ook het beeld stilstaat, wordt uit de clip geknipt.</li>
       <li><strong>Pro-bewerking:</strong> een webcam-zoom op je reactie, glijdende zooms, geluidseffecten en een voortgangsbalk; een freeze of slow motion alleen bij een echte clou. Voor één clip via <em>Clips &gt; Aanpassen</em>, of voor elke nieuwe clip met het vinkje.</li>
+    </ul>
+    <h3 id="privelijst">Privélijst: wat niet online mag</h3>
+    <p>Klik bij <em>Instellingen</em> op <em>Privélijst aanpassen</em> en zet er namen, woorden en onderwerpen in, per regel een woord of een onderwerp met woorden erachter. Kliplab vergelijkt de lijst met wat er in een clip gezegd wordt, de titel, de tekst en de hooktekst.</p>
+    <ul class="plain">
+      <li>Zit er iets in, dan gaat de clip niet vanzelf online en staat hij bij <em>Clips &gt; Te keuren</em>, met de reden. Goedkeuren of zelf posten kan altijd.</li>
+      <li>De lijst geldt ook voor clips die al klaarstaan. Tot de clip-hulp een clip heeft beluisterd, gaat die niet vanzelf online.</li>
+      <li>Ook een clip met een mogelijk discriminerende uitspraak, bedreiging, misbruik of privégegevens moet je eerst zelf nakijken.</li>
+      <li>Het is een vangnet: wat de spraakherkenning verkeerd verstaat of wat alleen in beeld te zien is, vindt Kliplab niet.</li>
+      <li>Ben je live? Open de lijst dan niet in beeld.</li>
     </ul>
     <h3>Clips keuren op je telefoon</h3>
     <p>Ga naar <em>Instellingen &gt; Koppelingen &gt; Clips keuren op je telefoon</em> en zet <em>Clips naar mijn telefoon sturen om te keuren</em> aan. Scan de QR-code met je telefoon en log in met je Kliplab-account. Zet de app daarna op je beginscherm (Android en iPhone, geen app store nodig).</p>
@@ -122,10 +144,14 @@
       <li>Per clip kies je <em>Goed, posten</em>, <em>Afkeuren</em>, <em>Hook wisselen</em>, <em>Effecten minder</em> of <em>Opnieuw maken</em>, plus een duim omhoog of omlaag. Je pc maakt de nieuwe versie; de clip-hulp moet daarvoor aan staan.</li>
       <li>Met <em>Pas posten nadat ik een clip heb goedgekeurd</em> gaan alleen goedgekeurde clips online. Keur je niets goed, dan wordt er ook niets gepost.</li>
       <li>Keuren kan ook op je pc: kies op het tabblad <em>Clips</em> boven de lijst <em>Te keuren</em> en klik op <em>Goedkeuren</em> of <em>Afkeuren</em>.</li>
+      <li>Staat er <em>Eerst goed luisteren</em> bij een clip, dan zit er misschien iets in dat niet online mag.</li>
+      <li><strong>Zeg wat er beter kan:</strong> typ voor je kiest kort wat anders moet, bijvoorbeeld "te lang, ondertitels groter". Kliplab laat zien wat hij begreep en past nieuwe clips daarop aan. Met <em>Opnieuw maken</em> verandert bij die clip alleen wat je vroeg.</li>
+      <li>Lukt een nieuwe versie niet, dan staat de reden bij de clip en blijft de oude versie staan.</li>
       <li>Kliplab onthoudt wat je kiest en maakt volgende clips daarop.</li>
+      <li>Zet je keuren uit, dan haalt de clip-hulp je clips weer van de server. Afgekeurde clips blijven afgekeurd.</li>
     </ul>
     <h3>Twitch-clips</h3>
-    <p>Twitch laat apps geen video's uploaden. Kliplab maakt daarom van elk moment een Twitch-clip uit je opgeslagen uitzending (tot 60 seconden), met dezelfde titel als op YouTube. Koppel Twitch bij <em>Instellingen &gt; Koppelingen &gt; Twitch-clips</em>. Zet op Twitch bij <em>Instellingen &gt; Stream</em> <em>Uitzendingen opslaan</em> aan. Een uitzending blijft meestal 7 dagen staan; daarna kan Kliplab er geen clip meer van maken.</p>
+    <p>Twitch laat apps geen video's uploaden. Kliplab maakt daarom van elk moment een Twitch-clip uit je opgeslagen uitzending (tot 60 seconden), met dezelfde titel als op YouTube. Zwakke en afgekeurde clips, en clips die je eerst zelf moet nakijken, slaat Kliplab over. Koppel Twitch bij <em>Instellingen &gt; Koppelingen &gt; Twitch-clips</em>. Zet op Twitch bij <em>Instellingen &gt; Stream</em> <em>Uitzendingen opslaan</em> aan. Een uitzending blijft meestal 7 dagen staan; daarna kan Kliplab er geen clip meer van maken.</p>
     <h3>Meerdere kanalen</h3>
     <p>Post je voor meer dan één kanaal? Kies op het tabblad <em>Clips</em> bovenaan het kanaal, of kies <em>+ Kanaal toevoegen...</em> en geef het een naam. Geef ook antwoord op de drie vragen en kies een kleur. Koppel daarna bij <em>Instellingen &gt; Koppelingen</em> YouTube, Instagram en TikTok voor dat kanaal en zet <em>Automatisch posten</em> aan.</p>
     <ul class="plain">

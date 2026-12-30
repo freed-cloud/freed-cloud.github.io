@@ -14,7 +14,7 @@ from pathlib import Path
 LEEG = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 EIGEN = 'https://freddydenhaan.com/'
 # Hier linkt het programma Kliplab zelf naartoe (ClipPoster.ps1). Verdwijnt zo'n plek, dan komt de gebruiker verkeerd uit.
-VAST = {'clip-poster/handleiding.html': ['tiktok', 'instagram']}
+VAST = {'clip-poster/handleiding.html': ['tiktok', 'instagram', 'youtube-prive']}
 
 
 def maat(pad):

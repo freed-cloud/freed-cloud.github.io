@@ -59,3 +59,8 @@ Los onder elkaar gezet, zodat pull request 16 en 17 zonder conflict samen kunnen
 - [x] Privacybeleid (versie 12): de toestemming `yt-analytics.readonly` ontbrak, terwijl Kliplab die al langer vraagt. Wat 1.38.0 verandert (chat, wie er kijkt, Reels voor TikTok, limieten op de server) staat er vast in, met "vanaf Kliplab 1.38" erbij.
 - [ ] Als Kliplab 1.38.0 uit is: Kliplab-pagina, handleiding en schermafbeeldingen bijwerken (de beelden zijn nu van 1.35.2). "Vanaf Kliplab 1.38" mag dan uit het privacybeleid.
 - [ ] Freddy: staat `yt-analytics.readonly` ook in de aanvraag voor de verificatie bij Google? Dat is niet vanuit de code te zien.
+
+## 9. Gedaan op 1 januari
+
+- [x] Privacybeleid (versie 13): Kliplab 1.40 en 1.41 staan klaar op main van stream-tools en doen iets met je microfoon (spraakcommando, elke microfoon op een eigen spoor). Dat stond er nog niet in. Het staat er nu vast in, met "vanaf Kliplab 1.41" en "vanaf Kliplab 1.40" erbij. Nagelopen in `spraak.ps1`, `spraak.py`, `obs-sporen.ps1` en `woord-verbeteren.ps1`.
+- [ ] Het laatste uitgebrachte Kliplab is 1.35.2. Komt 1.41.0 uit, doe dan in een keer: Kliplab-pagina, handleiding en schermafbeeldingen (dit vervangt het open punt van 8), met het spraakcommando, microfoons apart opnemen, het tijdstip van het verhaal en een nieuwe game toevoegen.

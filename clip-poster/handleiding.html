@@ -31,7 +31,7 @@
 <header class="page-hero">
   <div class="wrap">
     <h1>Handleiding Kliplab</h1>
-    <p class="lead">Van installeren tot je eerste clip online, voor Kliplab 1.35. Reken op ongeveer 15 minuten. Een eigen Google-, TikTok- of Meta-app is niet meer nodig.</p>
+    <p class="lead">Van installeren tot je eerste clip online, voor Kliplab 1.41. Reken op ongeveer 15 minuten. Een eigen Google-, TikTok- of Meta-app is niet meer nodig.</p>
   </div>
 </header>
 
@@ -102,9 +102,9 @@
     </ul>
 
     <h3>Verhaal op Instagram als je gaat streamen</h3>
-    <p>Zet dit aan bij <em>Instellingen &gt; Koppelingen &gt; Verhaal op Instagram</em> en vul in hoe laat je meestal start.</p>
+    <p>Zet dit aan bij <em>Instellingen &gt; Koppelingen &gt; Verhaal op Instagram</em> en vul in hoe laat je meestal start en hoe laat het verhaal geplaatst mag worden.</p>
     <ul class="plain">
-      <li><strong>Een uur vooraf</strong> zet Kliplab zelf een verhaal op Instagram, zonder link: een app mag daar geen linksticker plaatsen. Lukt dat niet, dan gaat het plaatje naar je telefoon.</li>
+      <li><strong>Vooraf</strong>, op het tijdstip dat jij kiest (15 minuten tot 18 uur voor je start, standaard een uur), zet Kliplab zelf een verhaal op Instagram. Er staat geen link in: een app mag daar geen linksticker plaatsen. Je pc moet op dat moment aan staan. Lukt het plaatsen niet, dan gaat het plaatje naar je telefoon.</li>
       <li><strong>Ga je live op Twitch,</strong> dan krijg je een tweede verhaal als plaatje op je telefoon. Deel het zelf en plak de linksticker erop. Daarvoor moeten <em>Meldingen op je telefoon</em> aan staan.</li>
       <li><strong>De foto:</strong> een eigen foto uit de map <em>Kliplab verhaal &gt; Eigen foto's</em> bij je Afbeeldingen, afgewisseld met een beeld uit de sterkste clip van je laatste stream.</li>
     </ul>
@@ -119,13 +119,24 @@
       <li><strong>De bestanden zelf:</strong> bij <em>Hele wachtrij &gt; Alle clipbestanden</em> kies je <em>Klaarzetten om te posten</em> of <em>Naar prullenbak</em>.</li>
       <li>Geposte clips gaan vanzelf versleuteld in de kluis. Alleen Kliplab kan ze openen.</li>
     </ul>
+    <h3 id="spraakcommando">Clip maken met je stem</h3>
+    <p>Zet bij <em>Instellingen &gt; Deze pc</em> het vinkje <em>Spraakcommando</em> aan. De eerste keer haalt Kliplab ongeveer 55 MB op. Zeg daarna tijdens je stream "Kliplab, clip dat": de laatste 30 seconden worden een clip, zonder het commando zelf.</p>
+    <ul class="plain">
+      <li><strong>Twee oplopende piepjes:</strong> gelukt. Een lage toon: niet gelukt. Hoor je niets, dan verstond Kliplab je niet; zeg het nog een keer, dichter bij de microfoon.</li>
+      <li><strong>Replaybuffer:</strong> stel die in OBS in bij <em>Instellingen &gt; Uitvoer &gt; Replaybuffer</em>, op 40 seconden. Kliplab zet hem zelf aan en de clip is er meteen. Zonder replaybuffer komt de clip na je stream uit de opname.</li>
+      <li><strong>Privacy:</strong> Kliplab luistert alleen als je streamt of opneemt, op je eigen pc. Lees meer in het <a href="privacy.html">privacybeleid</a>.</li>
+    </ul>
+    <h3 id="microfoons">Ieder een eigen microfoon</h3>
+    <p>Hebben jullie elk een eigen microfoon in OBS? Kies dan <em>Instellingen &gt; Onderhoud &gt; Microfoons apart opnemen (wie praat er)</em> en vul de namen in. Kliplab verstaat jullie dan apart en geeft ieder een eigen kleur in de ondertitels. Dat geldt voor opnames die je daarna maakt; je stream zelf verandert niet.</p>
     <h3>Clipstijl en Pro-bewerking</h3>
     <p>Op het tabblad <em>Viraal</em> kies je bij <em>Clip-recept</em> hoe je clips eruitzien. Wat je verandert wordt meteen bewaard en geldt voor nieuwe clips.</p>
     <ul class="plain">
       <li><strong>Clipstijl:</strong> Reactie, Chaos, Filmisch of Klassiek. Kies je <em>Automatisch</em>, dan neemt Kliplab per game de passende stijl en leert het welke het best werkt.</li>
       <li><strong>Opmaak:</strong> webcam boven en spel onder, het hele streambeeld, of de webcam groot. Kliplab kiest wat bij het moment past en wisselt af. Een andere opmaak krijg je met <em>Clips &gt; Aanpassen &gt; Opnieuw maken</em>.</li>
       <li><strong>Langste clip:</strong> 35, 45 of 60 seconden (standaard 60). Een clip wordt alleen zo lang als het gesprek rond het moment doorloopt.</li>
-      <li><strong>Namen in ondertitels:</strong> typ bij <em>Instellingen</em> de namen van medespelers en kijkers, met een komma ertussen. Verstaat Kliplab er een steeds verkeerd, zet er dan "fout = goed" bij, zoals "Tarek = Tadek".</li>
+      <li><strong>Namen in ondertitels:</strong> typ bij <em>Instellingen</em> de namen van medespelers en kijkers, met een komma ertussen. Verstaat Kliplab er een steeds verkeerd, zet er dan "fout = goed" bij, zoals "Tarek = Tadek". Of typ bij het keuren "het is Tadek, niet Tarek".</li>
+      <li><strong>Chatbericht in beeld:</strong> reageer je in een clip op je Twitch-chat, dan staat dat bericht erin met de naam van de kijker. Bots, links en grove berichten niet. Uitzetten kan met het vinkje bij <em>Clip-recept</em>; uit één clip halen kan door bij het keuren "chatbericht weg" te typen.</li>
+      <li><strong>Voor wie zijn je clips?</strong> Bij <em>Instellingen &gt; Jullie kanaal</em> vul je in voor wie je clips zijn en waar je kijkers op zoeken. Dat telt alleen mee in het onderschrift als je een Claude-sleutel gebruikt.</li>
       <li><strong>Dode stukken eruit:</strong> een lange stilte waarin ook het beeld stilstaat, wordt uit de clip geknipt.</li>
       <li><strong>Pro-bewerking:</strong> een webcam-zoom op je reactie, glijdende zooms, geluidseffecten en een voortgangsbalk; een freeze of slow motion alleen bij een echte clou. Voor één clip via <em>Clips &gt; Aanpassen</em>, of voor elke nieuwe clip met het vinkje.</li>
     </ul>
@@ -145,7 +156,7 @@
       <li>Met <em>Pas posten nadat ik een clip heb goedgekeurd</em> gaan alleen goedgekeurde clips online. Keur je niets goed, dan wordt er ook niets gepost.</li>
       <li>Keuren kan ook op je pc: kies op het tabblad <em>Clips</em> boven de lijst <em>Te keuren</em> en klik op <em>Goedkeuren</em> of <em>Afkeuren</em>.</li>
       <li>Staat er <em>Eerst goed luisteren</em> bij een clip, dan zit er misschien iets in dat niet online mag.</li>
-      <li><strong>Zeg wat er beter kan:</strong> typ voor je kiest kort wat anders moet, bijvoorbeeld "te lang, ondertitels groter". Kliplab laat zien wat hij begreep en past nieuwe clips daarop aan. Met <em>Opnieuw maken</em> verandert bij die clip alleen wat je vroeg.</li>
+      <li><strong>Zeg wat er beter kan:</strong> typ voor je kiest in gewone zinnen wat anders moet, bijvoorbeeld "maak er 45 seconden van", "haal de eerste 3 seconden eraf" of "ondertitels groter". Kies daarna <em>Opnieuw maken</em>. Bij de nieuwe versie staat in Kliplab op je pc wat er veranderd is, of waarom iets niet kon. Een stuk uit het midden halen kan nog niet.</li>
       <li>Lukt een nieuwe versie niet, dan staat de reden bij de clip en blijft de oude versie staan.</li>
       <li>Kliplab onthoudt wat je kiest en maakt volgende clips daarop.</li>
       <li>Zet je keuren uit, dan haalt de clip-hulp je clips weer van de server. Afgekeurde clips blijven afgekeurd.</li>

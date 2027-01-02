@@ -57,10 +57,17 @@ Los onder elkaar gezet, zodat pull request 16 en 17 zonder conflict samen kunnen
 
 - [x] Kliplab 1.35.2 is uit: Kliplab-pagina, handleiding en 12 schermafbeeldingen bijgewerkt (beelden gemaakt met precies de code van de release). Het spraakmodel is 3 GB, niet 1,6 GB.
 - [x] Privacybeleid (versie 12): de toestemming `yt-analytics.readonly` ontbrak, terwijl Kliplab die al langer vraagt. Wat 1.38.0 verandert (chat, wie er kijkt, Reels voor TikTok, limieten op de server) staat er vast in, met "vanaf Kliplab 1.38" erbij.
-- [ ] Als Kliplab 1.38.0 uit is: Kliplab-pagina, handleiding en schermafbeeldingen bijwerken (de beelden zijn nu van 1.35.2). "Vanaf Kliplab 1.38" mag dan uit het privacybeleid.
+- [x] (Gedaan op 2 januari, zie 10.) Als Kliplab 1.38.0 uit is: Kliplab-pagina, handleiding en schermafbeeldingen bijwerken (de beelden zijn nu van 1.35.2). "Vanaf Kliplab 1.38" mag dan uit het privacybeleid.
 - [ ] Freddy: staat `yt-analytics.readonly` ook in de aanvraag voor de verificatie bij Google? Dat is niet vanuit de code te zien.
 
 ## 9. Gedaan op 1 januari
 
 - [x] Privacybeleid (versie 13): Kliplab 1.40 en 1.41 staan klaar op main van stream-tools en doen iets met je microfoon (spraakcommando, elke microfoon op een eigen spoor). Dat stond er nog niet in. Het staat er nu vast in, met "vanaf Kliplab 1.41" en "vanaf Kliplab 1.40" erbij. Nagelopen in `spraak.ps1`, `spraak.py`, `obs-sporen.ps1` en `woord-verbeteren.ps1`.
-- [ ] Het laatste uitgebrachte Kliplab is 1.35.2. Komt 1.41.0 uit, doe dan in een keer: Kliplab-pagina, handleiding en schermafbeeldingen (dit vervangt het open punt van 8), met het spraakcommando, microfoons apart opnemen, het tijdstip van het verhaal en een nieuwe game toevoegen.
+- [x] (Gedaan op 2 januari, zie 10.) Het laatste uitgebrachte Kliplab is 1.35.2. Komt 1.41.0 uit, doe dan in een keer: Kliplab-pagina, handleiding en schermafbeeldingen (dit vervangt het open punt van 8), met het spraakcommando, microfoons apart opnemen, het tijdstip van het verhaal en een nieuwe game toevoegen.
+
+## 10. Gedaan op 2 januari
+
+- [x] Kliplab 1.41.0 is uit: Kliplab-pagina, handleiding en 14 schermafbeeldingen bijgewerkt (beelden gemaakt met precies de code van de release). Nieuw in tekst en beeld: spraakcommando en het tijdstip van het verhaal. Alleen in tekst: microfoons apart, chatbericht in beeld en gewone zinnen bij het keuren.
+- [ ] Een nieuwe game toevoegen bij *Game kiezen* en de game in beeld herkennen bij League of Legends zitten niet in 1.41.0 (stream-tools pull request 115). Pas op de site zetten als die versie uit is.
+- [ ] "Vanaf Kliplab 1.38/1.40/1.41" staat nog in het privacybeleid. Dat klopt, en kan weg als bijna niemand meer een oudere versie heeft.
+- [ ] Het tabblad TikTok in de telefoonapp (beste Reels uitkiezen) staat nog niet op de site: dat werkt pas als de Kliplab-server is bijgewerkt (`wrangler deploy`), en dat is vanuit de cloud niet te zien. Freddy: is dat gedaan? Dan kan het erbij.
